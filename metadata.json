@@ -1,0 +1,6 @@
+{
+  "name": "Kronik Nibiru & Asal-Usul Manusia",
+  "description": "Telusuri epik kosmik 15 bab tentang planet Nibiru, proyek penciptaan manusia, kebangkitan peradaban kuno, dan pengamat galaksi. Ditulis oleh Arif Tirtana.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

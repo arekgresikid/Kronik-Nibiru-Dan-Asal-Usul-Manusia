@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #0b0e14;
+  --bg-surface: #131822;
+  --bg-card: #1b2230;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --accent: #f59e0b;
+  --accent-contrast: #0b0e14;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --success: #10b981;
+  --success-soft: rgba(16, 185, 129, 0.16);
+  --shadow-elevated: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Lora", Georgia, Cambria, "Times New Roman", serif;
+}
+
+[data-theme="light"] {
+  --bg-main: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-card: #f1f5f9;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-subtle: rgba(15, 23, 42, 0.12);
+  --accent: #b45309;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(180, 83, 9, 0.1);
+  --shadow-elevated: 0 18px 40px -12px rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="sepia"] {
+  --bg-main: #f5efe4;
+  --bg-surface: #ece2d0;
+  --bg-card: #e2d4bc;
+  --text-main: #2c2117;
+  --text-muted: #685544;
+  --border-subtle: rgba(44, 33, 23, 0.16);
+  --accent: #9a3412;
+  --accent-contrast: #fffbeb;
+  --accent-soft: rgba(154, 52, 18, 0.12);
+  --shadow-elevated: 0 18px 40px -12px rgba(44, 33, 23, 0.18);
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    width: 100%;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+.font-serif-reader {
+  font-family: var(--font-serif);
+}
+
+.font-sans-reader {
+  font-family: var(--font-sans);
+}
+
+.story-size-sm {
+  font-size: 0.96rem;
+}
+
+.story-size-md {
+  font-size: 1.06rem;
+}
+
+.story-size-lg {
+  font-size: 1.18rem;
+}
+
+.story-size-xl {
+  font-size: 1.3rem;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+@keyframes bookmarkPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(245, 158, 11, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+.bookmark-flash {
+  animation: bookmarkPulse 1.1s cubic-bezier(0.16, 1, 0.3, 1) 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

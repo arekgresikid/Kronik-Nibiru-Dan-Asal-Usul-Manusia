@@ -1,0 +1,2588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kronik Nibiru & Asal-Usul Manusia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. VARIABEL TEMA (GELAP, TERANG, SEPIA)
+       ========================================================================= */
+    :root {
+      --bg-main: #0b0e14;
+      --bg-surface: #131822;
+      --bg-card: #1b2230;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --accent: #f59e0b;
+      --accent-contrast: #0b0e14;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.16);
+      --shadow-elevated: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Lora", Georgia, Cambria, "Times New Roman", serif;
+    }
+
+    [data-theme="light"] {
+      --bg-main: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-subtle: rgba(15, 23, 42, 0.12);
+      --accent: #d97706;
+      --accent-contrast: #ffffff;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --shadow-elevated: 0 18px 40px -12px rgba(15, 23, 42, 0.16);
+    }
+
+    [data-theme="sepia"] {
+      --bg-main: #f5efe4;
+      --bg-surface: #ece2d0;
+      --bg-card: #e2d4bc;
+      --text-main: #2c2117;
+      --text-muted: #685544;
+      --border-subtle: rgba(44, 33, 23, 0.16);
+      --accent: #b45309;
+      --accent-contrast: #fffbeb;
+      --accent-soft: rgba(180, 83, 9, 0.14);
+      --shadow-elevated: 0 18px 40px -12px rgba(44, 33, 23, 0.18);
+    }
+
+    /* =========================================================================
+       2. RESET & TATA LETAK DASAR
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      transition: background-color 0.22s ease, color 0.22s ease;
+      overflow-x: hidden;
+      width: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Bilah Progres Gulir Atas */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 35;
+      pointer-events: none;
+    }
+
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 0.1s linear;
+    }
+
+    /* =========================================================================
+       3. HEADER UTAMA (z-index: 30, SUPER RINGKAS & RAPI DI PONSEL 360px)
+       ========================================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 56px;
+      width: 100%;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .app-header {
+        padding: 0 24px;
+      }
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .header-title {
+        font-size: 1.06rem;
+      }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .header-right {
+        gap: 10px;
+      }
+    }
+
+    .icon-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .icon-circle-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .icon-circle-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-circle-btn.accent-icon {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    @media (min-width: 1024px) {
+      #menu-toggle-btn {
+        display: none;
+      }
+    }
+
+    /* Kapsul 3 Tema Ikon-Saja */
+    .theme-pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 9999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .theme-pill-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .theme-pill-btn:active {
+      transform: scale(0.92);
+    }
+
+    .theme-pill-btn.is-active {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    /* =========================================================================
+       4. POPOVER TIPOGRAFI (Aa) (z-index: 60)
+       ========================================================================= */
+    .typo-popover {
+      position: fixed;
+      top: 62px;
+      right: 16px;
+      width: 290px;
+      max-width: calc(100vw - 32px);
+      z-index: 60;
+      display: none;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .typo-popover.is-open {
+      display: block;
+    }
+
+    .typo-group {
+      margin-bottom: 14px;
+    }
+
+    .typo-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .typo-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .typo-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .typo-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .typo-btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .typo-btn.is-active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* =========================================================================
+       5. WORKSPACE UTAMA, SIDEBAR DRAWER & BACKDROP (HIERARKI Z-INDEX STRICT)
+       ========================================================================= */
+    .app-shell {
+      display: flex;
+      max-width: 1280px;
+      margin: 0 auto;
+      min-height: calc(100vh - 56px);
+    }
+
+    /* Backdrop Mobile: z-index 40 */
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 40;
+      display: none;
+    }
+
+    .sidebar-backdrop.is-open {
+      display: block;
+    }
+
+    /* Sidebar Drawer Mobile (< 1024px): z-index 50 */
+    .chapter-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 300px;
+      max-width: 86vw;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      transform: translateX(-105%);
+      transition: transform 0.25s ease;
+    }
+
+    .chapter-sidebar.is-open {
+      transform: translateX(0);
+    }
+
+    /* Sidebar Desktop (>= 1024px): z-index 20 */
+    @media (min-width: 1024px) {
+      .sidebar-backdrop {
+        display: none !important;
+      }
+
+      .chapter-sidebar {
+        position: sticky;
+        top: 56px;
+        height: calc(100vh - 56px);
+        width: 310px;
+        max-width: none;
+        flex-shrink: 0;
+        z-index: 20;
+        transform: none !important;
+      }
+    }
+
+    .sidebar-mobile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 1024px) {
+      .sidebar-mobile-top {
+        display: none;
+      }
+    }
+
+    .sidebar-mobile-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .sidebar-search-box {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 30px 8px 34px;
+      border-radius: 12px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .progress-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .progress-meta-val {
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: var(--border-subtle);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* Daftar Bab Scrollable (Event Delegation Target) */
+    .chapter-list-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .era-heading {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      padding: 0 8px;
+      margin-bottom: 6px;
+    }
+
+    .era-items {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .chapter-item-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .chapter-item-btn:hover {
+      background-color: var(--bg-card);
+    }
+
+    .chapter-item-btn.is-active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .chapter-num-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .chapter-item-btn.is-active .chapter-num-badge {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chapter-item-btn.is-done .chapter-num-badge {
+      background-color: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .chapter-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chapter-item-title {
+      display: block;
+      font-size: 0.78rem;
+      line-height: 1.38;
+    }
+
+    .chapter-item-bm-icon {
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .sidebar-footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .reset-link-btn {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      font-weight: 600;
+    }
+
+    .reset-link-btn:hover {
+      color: var(--accent);
+    }
+
+    /* =========================================================================
+       6. AREA PEMBACA UTAMA
+       ========================================================================= */
+    .reader-main {
+      flex: 1;
+      min-width: 0;
+      padding: 24px 16px 64px;
+    }
+
+    @media (min-width: 640px) {
+      .reader-main {
+        padding: 36px 32px 80px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .reader-main {
+        padding: 42px 52px 96px;
+      }
+    }
+
+    .reader-container {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .chapter-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .era-pill {
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .chapter-count-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .meta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .read-time-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mark-done-btn {
+      padding: 6px 12px;
+      border-radius: 12px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .mark-done-btn.is-done {
+      background-color: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .chapter-heading {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    @media (min-width: 640px) {
+      .chapter-heading {
+        font-size: 2.25rem;
+      }
+    }
+
+    /* Bilah Kontrol Pembaca: Narasi Suara & Tombol Lanjut Batas Baca */
+    .reader-toolbar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tts-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .tts-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tts-title {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .tts-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .toolbar-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-action-btn {
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.18s ease, transform 0.15s ease;
+    }
+
+    .pill-action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-action-btn.primary {
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .pill-action-btn.soft {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .pill-action-btn.neutral {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    .pill-action-btn.danger {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: #f43f5e;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* Banner Resume Batas Bacaan */
+    .bookmark-banner {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bookmark-banner-info {
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    .bookmark-banner-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .bookmark-banner-snippet {
+      margin: 0;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-style: italic;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bookmark-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .bookmark-hint {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* =========================================================================
+       7. ISI PARAGRAF CERITA & PENANDA BATAS BACA PER PARAGRAF
+       ========================================================================= */
+    .story-body {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+    }
+
+    .story-body.font-sans-mode {
+      font-family: var(--font-sans);
+    }
+
+    .story-body.size-sm { font-size: 0.95rem; }
+    .story-body.size-md { font-size: 1.06rem; }
+    .story-body.size-lg { font-size: 1.18rem; }
+    .story-body.size-xl { font-size: 1.3rem; }
+
+    .story-para-block {
+      position: relative;
+      margin-bottom: 1.25em;
+      padding: 10px 44px 10px 14px;
+      border-radius: 15px;
+      border: 1px solid transparent;
+      border-left: 4px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      scroll-margin-top: 84px;
+    }
+
+    .story-para-block:hover {
+      background-color: rgba(148, 163, 184, 0.06);
+      border-color: var(--border-subtle);
+    }
+
+    .story-para-block.is-bookmarked {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      border-left-width: 5px;
+      border-left-color: var(--accent);
+      padding-top: 32px;
+      padding-bottom: 14px;
+    }
+
+    .story-para-block.is-speaking {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      border-left-width: 4px;
+      border-left-color: var(--accent);
+    }
+
+    .story-para-text {
+      margin: 0;
+      line-height: 1.9;
+      color: var(--text-main);
+    }
+
+    .story-para-text.dialogue {
+      border-left: 3.5px solid var(--accent);
+      background-color: var(--accent-soft);
+      padding: 10px 14px;
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+    }
+
+    .bookmark-ribbon-badge {
+      position: absolute;
+      top: 0;
+      left: 14px;
+      transform: translateY(-50%);
+      background-color: var(--accent);
+      color: var(--accent-contrast);
+      font-family: var(--font-sans);
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .para-bookmark-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      opacity: 0.65;
+      transition: all 0.18s ease;
+    }
+
+    .story-para-block:hover .para-bookmark-btn,
+    .story-para-block.is-bookmarked .para-bookmark-btn {
+      opacity: 1;
+    }
+
+    .para-bookmark-btn:hover {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .story-para-block.is-bookmarked .para-bookmark-btn {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    @keyframes bookmarkPulse {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65); }
+      70% { box-shadow: 0 0 0 14px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+
+    .bookmark-flash {
+      animation: bookmarkPulse 1.1s ease-out 2;
+    }
+
+    /* Ornamen & Navigasi Bawah Bab */
+    .chapter-divider {
+      margin: 36px 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--accent);
+      opacity: 0.65;
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+    }
+
+    .chapter-divider::before,
+    .chapter-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border-subtle);
+    }
+
+    .chapter-nav-footer {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .chapter-nav-footer {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .nav-card-btn {
+      padding: 16px;
+      border-radius: 18px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-card-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .nav-card-btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .nav-card-btn.align-right {
+      text-align: left;
+    }
+
+    @media (min-width: 640px) {
+      .nav-card-btn.align-right {
+        text-align: right;
+      }
+    }
+
+    .nav-card-dir {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .nav-card-title {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* =========================================================================
+       8. MODAL ENSIKLOPEDIA KOSMIK (z-index: 70)
+       ========================================================================= */
+    .codex-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(0, 0, 0, 0.72);
+    }
+
+    .codex-modal.is-open {
+      display: flex;
+    }
+
+    .codex-dialog {
+      width: 100%;
+      max-width: 880px;
+      max-height: 88vh;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .codex-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .codex-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .codex-title {
+      margin: 2px 0 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .codex-controls {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .codex-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .codex-tab-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .codex-tab-btn.is-active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .codex-search {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      min-width: 200px;
+      outline: none;
+    }
+
+    .codex-grid {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .codex-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .codex-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .codex-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .codex-cat-pill {
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .codex-chap-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .codex-card-name {
+      margin: 0 0 3px;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .codex-card-role {
+      margin: 0 0 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .codex-card-desc {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       9. NOTIFIKASI TOAST (z-index: 80)
+       ========================================================================= */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-elevated);
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast-banner.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bilah Progres Gulir Atas -->
+  <div class="scroll-progress-track">
+    <div id="scroll-progress-bar" class="scroll-progress-fill"></div>
+  </div>
+
+  <!-- HEADER UTAMA (RINGKAS, RAPI, BEBAS BERDESAKAN) -->
+  <header class="app-header">
+    <div class="header-left">
+      <button id="menu-toggle-btn" type="button" class="icon-circle-btn" aria-label="Buka Daftar Bab" aria-expanded="false">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h11" />
+        </svg>
+      </button>
+      <h1 class="header-title">Kronik Nibiru</h1>
+    </div>
+
+    <div class="header-right">
+      <!-- Kapsul 3 Tema Ikon-Saja Tanpa Label Teks -->
+      <div class="theme-pill-group" role="group" aria-label="Pilihan Tema Tampilan">
+        <!-- Terang: Ikon Matahari -->
+        <button type="button" data-theme-btn="light" class="theme-pill-btn" title="Mode Terang" aria-label="Mode Terang">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+        </button>
+        <!-- Sepia: Ikon Bulu Pena / Quill -->
+        <button type="button" data-theme-btn="sepia" class="theme-pill-btn" title="Mode Sepia" aria-label="Mode Sepia">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.24 12.24a6 6 0 00-8.49-8.49L5 10.5V19h8.5l6.74-6.76z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 8L2 22m15.5-7H9" />
+          </svg>
+        </button>
+        <!-- Gelap: Ikon Bulan Sabit -->
+        <button type="button" data-theme-btn="dark" class="theme-pill-btn" title="Mode Gelap" aria-label="Mode Gelap">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Tombol Pengaturan Tipografi Aa -->
+      <button id="typo-toggle-btn" type="button" class="icon-circle-btn accent-icon" title="Ukuran &amp; Jenis Huruf" aria-label="Ukuran dan Jenis Huruf">
+        Aa
+      </button>
+
+      <!-- Tombol Ensiklopedia Kosmik: Ikon Planet Bercincin (Saturnus) -->
+      <button id="codex-open-btn" type="button" class="icon-circle-btn accent-icon" title="Ensiklopedia Kosmik" aria-label="Buka Ensiklopedia Kosmik">
+        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4.5" />
+          <ellipse cx="12" cy="12" rx="10" ry="3.8" transform="rotate(-28 12 12)" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Popover Pengaturan Tipografi Aa -->
+  <div id="typo-popover" class="typo-popover" role="dialog" aria-label="Pengaturan Tipografi">
+    <div class="typo-group">
+      <span class="typo-label">Ukuran Huruf Bacaan</span>
+      <div class="typo-row">
+        <button id="font-dec-btn" type="button" class="typo-btn">A-</button>
+        <button id="font-reset-btn" type="button" class="typo-btn"><span id="font-size-label">Normal</span></button>
+        <button id="font-inc-btn" type="button" class="typo-btn">A+</button>
+      </div>
+    </div>
+    <div class="typo-group">
+      <span class="typo-label">Gaya Tipografi</span>
+      <div class="typo-row">
+        <button type="button" data-font-btn="serif" class="typo-btn" style="font-family: var(--font-serif);">Serif Sastra</button>
+        <button type="button" data-font-btn="sans" class="typo-btn" style="font-family: var(--font-sans);">Sans Modern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backdrop Drawer Mobile -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <!-- SHELL UTAMA: SIDEBAR 13 BAB + AREA PEMBACA -->
+  <div class="app-shell">
+
+    <!-- SIDEBAR NAVIGASI 13 BAB (4 ERA) -->
+    <aside id="chapter-sidebar" class="chapter-sidebar" aria-label="Navigasi Daftar Bab">
+      <div class="sidebar-mobile-top">
+        <span class="sidebar-mobile-title">Daftar 13 Bab Kronik</span>
+        <button id="menu-close-btn" type="button" class="icon-circle-btn" aria-label="Tutup Daftar Bab">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Pencarian & Progres -->
+      <div class="sidebar-search-box">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input id="chapter-search-input" type="text" class="search-input" placeholder="Cari bab atau tokoh (Enlil, Rakh)..." />
+          <button id="search-clear-btn" type="button" class="search-clear-btn" aria-label="Hapus pencarian">✕</button>
+        </div>
+
+        <div class="progress-meta-row">
+          <span>Progres Selesai</span>
+          <span id="sidebar-progress-text" class="progress-meta-val">0 / 13 Bab (0%)</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="sidebar-progress-bar" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- Daftar Bab Terkelompok 4 Era (Event Delegation pada #chapter-list) -->
+      <nav id="chapter-list" class="chapter-list-scroll" aria-label="Daftar Bab per Era">
+        <!-- Dirender oleh JavaScript -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>4 Era · 13 Bab Utuh</span>
+        <button id="reset-progress-btn" type="button" class="reset-link-btn">Reset Progres</button>
+      </div>
+    </aside>
+
+    <!-- AREA KONTEN PEMBACA -->
+    <main class="reader-main">
+      <article class="reader-container">
+
+        <!-- Metadata Era & Status Selesai -->
+        <div class="chapter-meta-bar">
+          <div class="meta-badges">
+            <span id="chapter-era-badge" class="era-pill">Era I: Krisis Nibiru &amp; Pemberontakan</span>
+            <span id="chapter-number-badge" class="chapter-count-label">Bab 1 dari 13</span>
+          </div>
+
+          <div class="meta-actions">
+            <span class="read-time-tag">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color: var(--accent);">
+                <circle cx="12" cy="12" r="10" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2" />
+              </svg>
+              <span id="reading-time-text">~3 menit baca</span>
+            </span>
+
+            <button id="mark-done-btn" type="button" class="mark-done-btn">
+              <span id="mark-done-icon">○</span>
+              <span id="mark-done-label">Tandai Selesai</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Judul Bab -->
+        <h2 id="chapter-title" class="chapter-heading">Bab 1 — Langit Runtuh di Atas Nibiru</h2>
+
+        <!-- Bilah Kontrol Pembaca: Audio Narasi & Lompat Cepat Batas Baca -->
+        <div class="reader-toolbar">
+          <div class="tts-info">
+            <div class="tts-icon-box">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+            </div>
+            <div>
+              <p class="tts-title">Narasi Suara Indonesia</p>
+              <p id="tts-status-text" class="tts-subtitle">Siap membacakan bab ini (id-ID)</p>
+            </div>
+          </div>
+
+          <div class="toolbar-buttons">
+            <button id="toolbar-jump-bm-btn" type="button" class="pill-action-btn soft is-hidden" title="Lompat ke batas bacaan tersimpan">
+              <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6 3a2 2 0 00-2 2v16l8-4 8 4V5a2 2 0 00-2-2H6z" />
+              </svg>
+              <span id="toolbar-jump-bm-text">Lanjut Batas Baca: Bab 1 · P.1</span>
+            </button>
+
+            <button id="tts-play-btn" type="button" class="pill-action-btn primary">
+              <span>▶</span>
+              <span id="tts-play-label">Dengarkan</span>
+            </button>
+
+            <button id="tts-pause-btn" type="button" class="pill-action-btn neutral is-hidden">
+              ⏸ Jeda
+            </button>
+
+            <button id="tts-stop-btn" type="button" class="pill-action-btn danger is-hidden">
+              ⏹ Hentikan
+            </button>
+          </div>
+        </div>
+
+        <!-- Banner Ringkas Resume Penanda Batas Baca -->
+        <div id="bookmark-resume-banner" class="bookmark-banner is-hidden">
+          <div class="bookmark-banner-info">
+            <div class="bookmark-banner-title">
+              <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6 3a2 2 0 00-2 2v16l8-4 8 4V5a2 2 0 00-2-2H6z" />
+              </svg>
+              <span id="bm-banner-title">Terakhir dibaca: Bab 1 · Paragraf 1</span>
+            </div>
+            <p id="bm-banner-snippet" class="bookmark-banner-snippet">“...”</p>
+          </div>
+          <div class="bookmark-banner-actions">
+            <button id="bm-jump-btn" type="button" class="pill-action-btn primary">Lompat ke Baris</button>
+            <button id="bm-clear-btn" type="button" class="pill-action-btn neutral">Hapus Tanda</button>
+          </div>
+        </div>
+
+        <!-- Petunjuk Penanda Baris -->
+        <div class="bookmark-hint">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color: var(--accent); flex-shrink: 0;">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          <span>Klik ikon pita di kanan paragraf mana pun untuk menandai batas bacaan Anda.</span>
+        </div>
+
+        <!-- ISI PARAGRAF CERITA (Event Delegation untuk tombol bookmark paragraf) -->
+        <div id="chapter-content" class="story-body size-md">
+          <!-- Dirender oleh JavaScript -->
+        </div>
+
+        <!-- Ornamen Akhir Bab -->
+        <div class="chapter-divider" aria-hidden="true">✦ ✦ ✦</div>
+
+        <!-- Navigasi Bab Sebelumnya & Selanjutnya -->
+        <nav class="chapter-nav-footer" aria-label="Navigasi Antar Bab">
+          <button id="prev-chapter-btn" type="button" class="nav-card-btn">
+            <span class="nav-card-dir">← Bab Sebelumnya</span>
+            <span id="prev-chapter-title" class="nav-card-title">—</span>
+          </button>
+
+          <button id="next-chapter-btn" type="button" class="nav-card-btn align-right">
+            <span class="nav-card-dir">Bab Selanjutnya →</span>
+            <span id="next-chapter-title" class="nav-card-title">—</span>
+          </button>
+        </nav>
+
+      </article>
+    </main>
+  </div>
+
+  <!-- MODAL ENSIKLOPEDIA KOSMIK (z-index: 70) -->
+  <div id="codex-modal" class="codex-modal" role="dialog" aria-modal="true" aria-labelledby="codex-modal-title">
+    <div class="codex-dialog">
+      <div class="codex-header">
+        <div>
+          <span class="codex-eyebrow">Arsip &amp; Basis Data Kosmik</span>
+          <h3 id="codex-modal-title" class="codex-title">Ensiklopedia Tokoh &amp; Peradaban</h3>
+        </div>
+        <button id="codex-close-btn" type="button" class="icon-circle-btn" aria-label="Tutup Ensiklopedia">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="codex-controls">
+        <div class="codex-tabs" id="codex-tabs">
+          <button type="button" data-codex-tab="all" class="codex-tab-btn is-active">Semua (11)</button>
+          <button type="button" data-codex-tab="tokoh" class="codex-tab-btn">Tokoh &amp; Ciptaan (5)</button>
+          <button type="button" data-codex-tab="peradaban" class="codex-tab-btn">Peradaban &amp; Artefak (6)</button>
+        </div>
+        <input id="codex-search-input" type="text" class="codex-search" placeholder="Cari tokoh atau bangsa..." />
+      </div>
+
+      <div id="codex-grid" class="codex-grid">
+        <!-- Dirender oleh JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFIKASI TOAST -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite">Tersimpan</div>
+
+  <script>
+    // =========================================================================
+    // 1. SAFE STORAGE & URL HASH BACKUP (ANTI-ERROR DI SANDBOX / IFRAME)
+    // =========================================================================
+    const memoryStorage = {};
+
+    function safeGetStorage(key) {
+      try {
+        const val = window.localStorage.getItem(key);
+        if (val !== null) {
+          memoryStorage[key] = val;
+          return val;
+        }
+      } catch (e) {}
+      return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+    }
+
+    function safeSetStorage(key, value) {
+      memoryStorage[key] = value;
+      try {
+        window.localStorage.setItem(key, value);
+      } catch (e) {}
+    }
+
+    function syncBookmarkToHash(bookmark) {
+      try {
+        if (!bookmark) {
+          if (window.location.hash && window.location.hash.startsWith('#bm=')) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+          return;
+        }
+        const encoded = encodeURIComponent(JSON.stringify({
+          c: bookmark.chapterIndex,
+          p: bookmark.paragraphIndex,
+          s: bookmark.snippet
+        }));
+        window.history.replaceState(null, '', '#bm=' + encoded);
+      } catch (e) {}
+    }
+
+    function readBookmarkFromHash() {
+      try {
+        const hash = window.location.hash || '';
+        if (!hash.startsWith('#bm=')) return null;
+        const parsed = JSON.parse(decodeURIComponent(hash.slice(4)));
+        if (parsed && typeof parsed.c === 'number' && typeof parsed.p === 'number') {
+          return {
+            chapterIndex: parsed.c,
+            paragraphIndex: parsed.p,
+            snippet: parsed.s || ''
+          };
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    // =========================================================================
+    // 2. DATA LENGKAP 13 BAB CERITA (UTUH TANPA PEMOTONGAN)
+    // =========================================================================
+    const CHAPTERS = [
+      {
+        id: 1,
+        era: "Era I: Krisis Nibiru & Pemberontakan",
+        title: "Langit Runtuh di Atas Nibiru",
+        paragraphs: [
+          "Dahulu kala, jauh sebelum kalender manusia mulai menghitung musim, sebuah planet raksasa bernama Nibiru perlahan sekarat di tepian orbitnya yang lonjong. Atmosfernya yang dahulu berkilau keperakan kini menipis dan robek oleh badai radiasi matahari. Medan magnet di inti planet itu melemah, membiarkan angin kosmik mengikis lapisan ozon hingga langit siang hari di atas menara-menara obsidian Nibiru berubah menjadi merah menyala yang menyakitkan mata. Badai debu silikat menyapu kota-kota tua, memaksa jutaan penduduknya bersembunyi di bawah kubah-kubah pelindung yang kian retak.",
+          "Di dalam ruang dewan tertinggi yang diterangi cahaya kristal redup, Penguasa Nibiru berdiri menatap peta proyeksi planetnya yang berdenyut merah. Para tetua ilmuwan telah menyampaikan satu-satunya vonis yang tersisa: hanya partikel emas murni yang diionisasi dan disebarkan ke stratosfer atas yang mampu memantulkan radiasi mematikan serta menstabilkan kembali jaringan medan pelindung Nibiru. Di dunia itu, emas bukanlah perhiasan atau simbol kekayaan; ia adalah darah penyelamat peradaban.",
+          "Karena waktu terus menyusut menuju titik gerhana besar—saat Nibiru akan melintas terlalu dekat dengan sabuk radiasi bintangnya—Penguasa Nibiru memanggil tiga sosok terbaik kekaisaran. Pertama adalah Enlil, seorang ahli genetika dan geologi yang dikenal lembut tutur katanya namun menyimpan rasa ingin tahu yang tak pernah padam. Kedua adalah Enki, arsitek teknologi dan konstruksi yang merancang jaringan pelindung atmosfer Nibiru. Ketiga adalah Enoki, komandan militer berwajah penuh bekas luka yang hanya mengenal dua hukum di alam semesta: perintah dan kepatuhan.",
+          "Kepada mereka bertiga, diserahkan ribuan pasukan pekerja-tentara beserta armada kapal penjelajah jarak jauh, dengan satu tujuan pasti: Bumi. Planet biru muda yang kaya air, berat gravitasinya, dan menyimpan urat-urat emas melimpah di bawah kerak bebatuannya. Sebelum pintu palka kapal utama ditutup, suara Penguasa Nibiru menggema dingin melalui pemancar ruang hampa.",
+          "“Jika emas tidak kembali sebelum gerhana besar tiba, Nibiru tidak akan bertahan. Kalian akan dicatat sebagai pengkhianat peradaban. Dan di kekaisaran ini, kegagalan tidak mengenal kata ampun.”"
+        ]
+      },
+      {
+        id: 2,
+        era: "Era I: Krisis Nibiru & Pemberontakan",
+        title: "Lembah Debu dan Pemberontakan Rakh",
+        paragraphs: [
+          "Perjalanan melintasi ruang antarbintang berakhir ketika armada Anunnaki menembus awan tebal Bumi dan mendarat di lembah-lembah berbatu yang kelak dikenal manusia sebagai wilayah Mesopotamia dan dataran tinggi Afrika. Di sana, Enki segera mendirikan instalasi pemurnian raksasa, menara pemancar kuantum, serta jaringan terowongan yang menghunjam berkilo-kilometer ke perut Bumi. Mesin-mesin penggali berbahan plasma meraung siang dan malam, membelah batu granit untuk mengekstrak bijih emas.",
+          "Pada bulan-bulan pertama, ribuan pasukan pekerja turun ke kedalaman tambang dengan penuh pengabdian. Mereka percaya setiap gram emas yang mereka angkat adalah napas tambahan bagi anak-anak dan keluarga mereka di Nibiru.",
+          "Namun, Bumi bukanlah planet yang ramah bagi tubuh Anunnaki. Gravitasi Bumi yang lebih berat menarik tulang dan otot mereka tanpa henti. Udara yang lembap dan padat memaksa paru-paru mereka bekerja dua kali lebih keras. Cahaya matahari yang terik membakar kulit mereka, sementara makanan hasil sintesis mulai menipis. Target pengiriman emas dari Nibiru terus dinaikkan, memaksa jadwal kerja diperpanjang hingga batas kewajaran. Runtuhan terowongan dan kebocoran panas bumi mulai menelan korban jiwa.",
+          "Di antara para penambang yang tubuhnya mulai ringkih, berdirilah seorang veteran tambang bernama Rakh. Suatu sore di mulut terowongan utama, ketika alarm pergantian kerja kembali berbunyi padahal mereka baru beristirahat sejenak, Rakh melemparkan helm pelindungnya ke tanah. Ia naik ke atas bongkahan batu bijih dan berteriak dengan suara serak yang menggema ke seluruh lembah.",
+          "“Lihat tangan kalian! Lihat tulang-tulang kita yang mulai retak oleh beban planet asing ini! Kita bukan mesin penggali yang bisa dibuang ketika rusak. Nibiru tidak akan pernah selamat dengan membantai anak-anaknya sendiri di lubang gelap ini!”",
+          "Teriakan Rakh menyulut api yang selama berbulan-bulan terpendam. Ribuan penambang menolak turun ke poros tambang. Mereka menghancurkan bor-bor plasma, membakar gudang logistik, dan melucuti para pengawas. Kekacauan pecah di lembah itu. Sebagian pasukan pemberontak melarikan diri ke pegunungan dan hutan belantara Bumi yang belum terjamah. Sebagian lainnya nekat membajak kapal angkut kecil untuk mencoba pulang ke Nibiru tanpa izin, sementara kelompok lain menghilang ke wilayah-wilayah terpencil di belahan Bumi selatan.",
+          "Kabar pemberontakan itu merambat melalui gelombang sinyal antarbintang hingga ke telinga Penguasa Nibiru. Balasan yang datang membuat darah Enlil, Enki, dan Enoki membeku.",
+          "“Kalian diberi ribuan pasukan terbaik, tetapi gagal menjaga ketertiban. Jika aliran emas terhenti satu siklus lagi, armada eksekusi akan menyusul kalian.”"
+        ]
+      },
+      {
+        id: 3,
+        era: "Era I: Krisis Nibiru & Pemberontakan",
+        title: "Kebohongan di Menara Pemancar",
+        paragraphs: [
+          "Sejak malam pemberontakan itu, basis penambangan Anunnaki berubah menjadi benteng yang terkepung oleh dua ketakutan yang sama mematikannya.",
+          "Ketakutan pertama datang dari luar tembok. Rakh dan pasukannya tidak pernah benar-benar pergi. Mereka mengenal seluk-beluk instalasi itu seperti telapak tangan mereka sendiri. Pada suatu malam tanpa bulan, kelompok Rakh menyusup melalui saluran air bawah tanah dan meledakkan menara komunikasi cadangan. Kilatan cahaya biru menyambar langit malam, meruntuhkan menara baja, dan melukai bahu Enoki sebelum pasukan penjaga berhasil memukul mundur para penyusup ke dalam kabut lembah.",
+          "Ketakutan kedua jauh lebih sunyi, namun menghantui setiap detik: bayang-bayang hukuman dari Nibiru. Enoki berjalan mondar-mandir di ruang kendali dengan tangan terbalut perban, mendesak agar sisa pasukan tentara dikerahkan untuk memburu Rakh hingga ke akar-akarnya. Namun Enki menggeleng muram; jika seluruh tentara dikirim berperang di hutan, tidak akan ada lagi yang tersisa untuk mengoperasikan mesin pelebur emas.",
+          "Di tengah kebuntuan itu, Enlil berdiri di depan konsol transmisi jarak jauh. Jemarinya melayang di atas panel kristal. Ia menatap Enki dengan mata yang letih, lalu menekan tombol pengiriman sinyal ke Nibiru—sebuah laporan yang seluruhnya palsu.",
+          "“Pemberontakan kecil di sektor selatan telah berhasil diredam,” ketik Enlil dalam sandi kekaisaran. “Penambangan tetap berjalan. Kami tengah memasuki tahap akhir pengembangan tenaga kerja biologis baru yang sepenuhnya kebal terhadap gravitasi dan atmosfer Bumi.”",
+          "Enki menatap rekannya dengan wajah pucat. “Enlil, kau baru saja berbohong langsung kepada Penguasa Nibiru. Jika ia mengetahui kebenarannya, kematian kita tidak akan berlangsung cepat.”",
+          "“Aku sedang membeli waktu, Enki,” jawab Enlil pelan sambil memandang ke arah laboratorium genetika yang gelap di bawah menara. “Jika kita berhasil menciptakan pekerja baru sebelum inspeksi tiba, kebohongan ini akan berubah menjadi kenyataan. Jika kita gagal, kita sudah mati bahkan sebelum kapal eksekusi mendarat.”"
+        ]
+      },
+      {
+        id: 4,
+        era: "Era II: Proyek Penciptaan Manusia",
+        title: "Cahaya Amber di Ruang Inkubasi",
+        paragraphs: [
+          "Di balik pintu-pintu baja laboratorium bawah tanah yang tersembunyi dari patroli mata-mata Rakh, proyek paling rahasia dalam sejarah semesta dimulai. Enlil dan Enki mengumpulkan sampel tanah liat kaya mineral dari tepian sungai purba, menggabungkannya dengan mikroorganisme tangguh penghuni Bumi serta untaian genetik primata lokal yang telah beradaptasi jutaan tahun dengan gravitasi dan radiasi matahari planet ini. Ke dalam cetak biru biologis itu, Enlil menyisipkan fragmen DNA Anunnaki agar makhluk baru tersebut memiliki kecerdasan untuk memahami instruksi rumit dan ketangkasan untuk mengoperasikan peralatan tambang.",
+          "Ratusan ahli biologi bekerja tanpa mengenal siang dan malam. Namun alam tidak mudah ditaklukkan. Ribuan percobaan berakhir tragis. Makhluk-makhluk awal tumbuh terlalu cepat hingga organ dalamnya gagal menopang tubuh mereka sendiri; sebagian lain tersedak saat pertama kali menghirup udara Bumi, dan sisanya terlahir terlalu rapuh untuk mengangkat beban logam.",
+          "Setelah bertahun-tahun kegagalan yang sunyi, di dalam deretan tabung inkubasi kristal yang diisi cairan nutrisi bercahaya kuning keemasan, tanda kehidupan yang stabil akhirnya muncul.",
+          "Manusia pertama tidak pernah mengenal hangatnya rahim seorang ibu. Mereka dibentuk di dalam wadah-wadah silinder buatan, dialiri frekuensi gelombang pertumbuhan yang mempercepat waktu biologis mereka. Dari sel hasil rekayasa, tubuh mereka berkembang pesat melampaui fase bayi dan kanak-kanak yang rentan, langsung menuju bentuk dewasa yang tegap dan siap bekerja. Karena mereka tidak pernah terhubung dengan plasenta maupun tali pusat seorang ibu biologis, perut mereka rata dan mulus—mereka terlahir tanpa pusar, sebuah tanda sunyi bahwa asal-usul mereka berasal dari rekayasa, bukan kelahiran alami.",
+          "Ketika tabung-tabung pertama dikeringkan dan pintu kaca terbuka, makhluk-makhluk itu melangkah keluar dengan napas pertama yang dalam. Kulit mereka menyatu dengan cahaya matahari Bumi, otot-otot mereka kokoh menahan tarikan gravitasi, dan mata mereka memandang dunia dengan ketenangan yang polos.",
+          "Enoki memeriksa barisan makhluk pertama itu seperti memeriksa deretan senjata baru. “Bagus,” gumamnya dingin. “Buat mereka cukup kuat untuk membelah gunung, namun cukup patuh agar tidak pernah mengenal kata pemberontakan seperti Rakh.”",
+          "Namun Enoki tidak pernah memeriksa struktur saraf bagian dalam yang dirancang Enlil pada larut malam. Di balik perintah kepatuhan yang ditanamkan Enki, Enlil diam-diam menyelipkan sebuah percikan tersembunyi ke dalam jaringan otak manusia: rasa ingin tahu, kemampuan merasakan haru, daya imajinasi, serta dorongan naluriah untuk merangkai kisah. Entah karena rasa bersalah telah menciptakan budak bernyawa, atau karena firasat bahwa suatu hari para pencipta ini akan pergi meninggalkan mereka sendirian di planet yang keras ini."
+        ]
+      },
+      {
+        id: 5,
+        era: "Era II: Proyek Penciptaan Manusia",
+        title: "Para Pekerja Tanpa Pusar",
+        paragraphs: [
+          "Gelombang demi gelombang manusia dewasa keluar dari instalasi bawah tanah menuju lembah-lembah penambangan. Di bawah terik matahari Bumi, mereka bekerja dengan ketahanan yang luar biasa. Mereka menggali terowongan dalam, memisahkan urat emas dari bebatuan keras, menjaga suhu tungku peleburan, serta memperbaiki saluran pengangkut logam. Tempat-tempat yang dahulu membuat pasukan Anunnaki tumbang kelelahan kini menjadi ruang hidup sehari-hari bagi manusia.",
+          "Dari menara pengawas tinggi, Enlil, Enki, dan Enoki memandangi ribuan sosok di bawah sana. Enoki mengatur ritme kerja dengan isyarat suara singkat. Enki mengajari manusia cara menggunakan tuas, roda, dan alat pemotong logam. Sementara Enlil duduk mencatat setiap perubahan kecil: bagaimana para manusia mulai saling membantu ketika ada yang terjatuh, bagaimana mereka bersenandung pelan mengikuti irama ayunan beliung, dan bagaimana mata mereka sering menatap cakrawala saat senja turun.",
+          "Namun kedamaian semu itu segera tercabik. Dari balik perbukitan batu, kelompok pemberontak Rakh menyaksikan kemunculan makhluk-makhluk baru tersebut. Suatu malam, pasukan Rakh menyergap konvoi pengangkut emas dan menculik dua orang manusia untuk dibawa ke persembunyian mereka. Ketika Rakh memeriksa tubuh tawanan itu dan melihat perut mereka yang mulus tanpa pusar serta struktur sel yang memadukan darah Bumi dan kode langit, kemarahan Rakh berubah menjadi jijik yang mendalam.",
+          "Keesokan malamnya, sebuah pemancar gelombang pendek berbunyi di meja kerja Enlil. Suara Rakh terdengar berat di balik desis statis.",
+          "“Kalian menciptakan makhluk hidup yang bernapas dan bermimpi hanya untuk menggantikan keringat kami di lubang tambang. Kalian menyebut diri kalian penguasa langit, tetapi di mataku kalian bukan dewa. Kalian hanyalah pengecut yang ketakutan menghadapi hukuman majikan kalian sendiri.”",
+          "Enlil duduk membeku di depan konsol. Tangannya bergetar halus menyentuh tepi meja logam. Ia tidak menekan tombol balasan, karena di lubuk hatinya yang paling dalam, ia tahu setiap kata yang diucapkan Rakh adalah kebenaran yang telanjang."
+        ]
+      },
+      {
+        id: 6,
+        era: "Era II: Proyek Penciptaan Manusia",
+        title: "Keheningan di Balik Gerhana",
+        paragraphs: [
+          "Beberapa tahun kemudian, langit Bumi berubah menjadi panggung bencana kosmik. Badai matahari raksasa meletus dari permukaan bintang, memuntahkan gelombang partikel bermuatan tinggi yang menghantam magnetosfer Bumi dan mengacaukan jalur gravitasi di antara planet-planet. Aurora merah darah menyala hingga ke garis khatulistiwa selama berminggu-minggu.",
+          "Di tengah badai elektromagnetik itu, menara pemancar utama Anunnaki bergetar hebat. Bunga api melompat dari panel-panel kristal. Enlil dan Enki berusaha mempertahankan jalur komunikasi dengan Nibiru, tetapi yang terdengar dari pengeras suara hanyalah jeritan statis dan potongan kalimat yang terputus-putus.",
+          "“...gerhana besar telah tiba... lapisan pelindung runtuh... kirimkan emas sekarang... atau...”",
+          "Setelah kata terakhir itu, gelombang suara lenyap. Layar penerima hanya menampilkan garis datar yang sunyi. Berhari-hari, berminggu-minggu, lalu berbulan-bulan berlalu tanpa satu pun sinyal balasan dari langit.",
+          "Enlil, Enki, dan Enoki akhirnya menyadari kenyataan pahit: mereka terputus sepenuhnya dari rumah mereka. Mereka tidak pernah tahu apakah Nibiru hancur berkeping-keping ditelan badai radiasi, atau masih melayang dingin di kegelapan ruang angkasa tanpa daya untuk mengirim kapal lagi. Mereka terjebak selamanya di Bumi.",
+          "Di luar benteng, Rakh memanfaatkan kekacauan langit itu untuk melancarkan serangan besar-besaran. Enoki memerintahkan manusia-manusia pertama menggali terowongan perlindungan bawah tanah untuk menahan gempuran. Sementara di dalam laboratorium utama, Enlil mulai menghapus seluruh arsip cetak biru genetika dari server kristal dan menghancurkan tabung-tabung inkubasi yang tersisa.",
+          "Enki mencoba menahan tangan rekannya. “Enlil, hentikan! Itu seluruh sejarah penciptaan kita!”",
+          "“Jika catatan ini jatuh ke tangan pemberontak atau penguasa yang kejam di masa depan, manusia akan selamanya diperlakukan sebagai ternak tambang,” tegas Enlil dengan mata berkaca-kaca. “Jika mereka tahu mereka dirancang semata-mata untuk menggali logam, kebencian itu akan meracuni jiwa mereka selamanya. Biarkan mereka lupa siapa kita. Biarkan mereka mengira diri mereka lahir dari bumi ini sendiri, agar mereka memiliki kebebasan untuk menentukan nasibnya.”",
+          "“Itu tetap saja sebuah kebohongan,” bisik Enki lirih.",
+          "“Kita sudah membohongi Nibiru demi menyelamatkan nyawa kita sendiri,” jawab Enlil sambil menarik tuas penghancur arsip. “Setidaknya kali ini, kebohongan itu akan memerdekakan mereka.”"
+        ]
+      },
+      {
+        id: 7,
+        era: "Era III: Generasi yang Melupakan & Mitos Kuno",
+        title: "Generasi yang Melupakan dan Gema di Atas Tanah",
+        paragraphs: [
+          "Waktu mengalir seperti sungai besar yang mengikis batu-batu gunung. Tanpa teknologi pemulihan sel dari Nibiru, tubuh Enlil, Enki, dan Enoki perlahan menua dan melemah di bawah tekanan gravitasi serta radiasi matahari Bumi. Mereka melepaskan kendali atas tambang-tambang emas, membiarkan ribuan manusia menyebar ke lembah-lembah subur, membangun gubuk dari lumpur dan alang-alang, menjinakkan hewan, dan merangkai bahasa mereka sendiri.",
+          "Generasi pertama manusia masih menyimpan ingatan yang jernih namun penuh takjub. Di sekitar api unggun pada malam hari, para tetua yang perutnya tak berpusar bercerita kepada anak-anak mereka yang lahir secara alami dari rahim ibu. Mereka berkisah tentang “Para Pengawas Tinggi dari Langit”, tentang “Wadah Bening Bercahaya Keemasan” tempat mereka pernah tidur sebelum membuka mata, dan tentang tanah liat merah yang menjadi asal mula daging mereka.",
+          "Namun setiap generasi yang lahir menambahkan kabut baru di atas kebenaran lama.",
+          "Generasi kedua tidak lagi menyebut Enlil dan Enki sebagai ahli genetika, melainkan “Para Dewa yang Turun dari Bintang”. Generasi ketiga membayangkan wadah inkubasi kristal itu sebagai “Rahim Batu Suci”. Pada generasi keempat dan kelima, alasan mengapa mereka dahulu menggali emas telah lenyap sepenuhnya dari ingatan; yang tersisa hanyalah perasaan aneh yang tertanam jauh di dalam naluri spesies mereka—sebuah obsesi abadi bahwa emas adalah logam paling suci, logam para dewa, yang harus dikumpulkan dan dipuja meski tak bisa dimakan maupun dijadikan mata bajak.",
+          "Lalu datanglah bencana alam besar. Pencairan es purba memicu banjir bah raksasa yang menenggelamkan lembah-lembah rendah, menghancurkan sisa-sisa kota tambang dan instalasi peleburan. Gempa bumi meruntuhkan lorong-lorong bawah tanah. Hutan belantara tumbuh lebat menelan menara-menara logam yang berkarat.",
+          "Di sebuah lembah sunyi yang terlindung tebing tinggi, Enlil dan Enki mengembuskan napas terakhir mereka dalam kesunyian, dikuburkan tanpa nisan oleh segelintir manusia tua yang masih setia menemani mereka. Sementara itu, jauh di pegunungan utara, Enoki menghilang dalam pertempuran terakhir melawan sisa-sisa pengikut Rakh—sebuah perang sunyi di bawah tanah yang tak pernah dicatat oleh sejarah mana pun."
+        ]
+      },
+      {
+        id: 8,
+        era: "Era III: Generasi yang Melupakan & Mitos Kuno",
+        title: "Bangkitnya Peradaban dari Puing Mitos",
+        paragraphs: [
+          "Ribuan tahun berlalu, dan manusia mulai membangun peradaban mereka sendiri di atas lapisan tanah yang mengubur sejarah penciptaan mereka. Di tepian sungai Efrat, Tigris, Nil, Indus, hingga dataran Amerika, manusia mendirikan kota-kota batu yang megah. Tanpa sadar, ketika para arsitek Sumeria menumpuk batu bata menjadi ziggurat bertingkat, atau ketika bangsa Mesir mendirikan piramida yang mengarah lurus ke gugusan bintang tertentu, mereka sedang meniru bayang-bayang samar dari menara pemancar Enki yang pernah dilihat leluhur mereka.",
+          "Para pendeta dan pujangga menuliskan kisah-kisah suci di atas lempengan tanah liat dan gulungan papirus. Mereka menulis tentang dewa-dewa langit yang menciptakan manusia dari debu tanah dan napas kehidupan, tentang manusia pertama yang tidak memiliki pusar, serta tentang zaman keemasan ketika langit dan bumi masih saling berbicara.",
+          "Manusia mengira kisah-kisah itu adalah wahyu mitologi atau alegori filsafat. Mereka terus menggali emas dari perut bumi untuk membuat mahkota raja, topeng pemakaman firaun, dan koin perdagangan—tanpa pernah menyadari bahwa mereka sedang menjalankan gema perintah tua yang ditanamkan Enlil ribuan tahun silam.",
+          "Dari zaman perunggu menuju zaman besi, dari roda kayu menuju kapal layar yang menyeberangi samudra, manusia terus melangkah maju. Rasa ingin tahu yang diam-diam disisipkan Enlil ke dalam rantai DNA mereka tumbuh menjadi api yang tak pernah padam. Mereka mulai memetakan bintang, mengukur keliling Bumi, memecahkan rahasia atom, dan akhirnya menyalakan lampu listrik yang mengusir kegelapan malam di seluruh benua."
+        ]
+      },
+      {
+        id: 9,
+        era: "Era IV: Dunia Modern & Pengamat Kosmik",
+        title: "Peradaban yang Masih Menonton dari Balik Tirai Bintang",
+        paragraphs: [
+          "Manusia modern memasuki abad kedua puluh satu dengan rasa bangga yang meluap-luap. Mereka membentangkan jaringan kabel serat optik di dasar samudra, memenuhi orbit rendah Bumi dengan ribuan satelit, menghubungkan setiap sudut kota dengan gelombang nirkabel, dan akhirnya menciptakan kecerdasan buatan yang mampu menulis, menggambar, serta berbicara layaknya manusia. Mereka menamai era ini sebagai puncak kemajuan peradaban.",
+          "Namun jauh di luar jangkauan teleskop optik dan radar radio manusia, alam semesta tidak pernah kosong. Peradaban-peradaban tua yang usianya melampaui sejarah Bumi masih berdiri tegak dan mengamati setiap langkah anak-anak muda di planet biru ini.",
+          "Anunnaki sebenarnya tidak pernah punah sepenuhnya. Meski sebagian armada Nibiru hancur saat gerhana besar ribuan tahun lalu, koloni-koloni tua mereka di sistem bintang tetangga berhasil bertahan. Para sejarawan dan ilmuwan mereka masih menyimpan catatan tentang “Proyek Lembah Emas” di Bumi. Sebagian di antara mereka menatap Bumi dengan rasa bersalah yang mendalam atas eksperimen yang ditinggalkan begitu saja; sebagian lainnya menganggap umat manusia sebagai proyek gagal yang liar; namun kelompok elit pengamat mereka menunggu dengan sabar. Mereka tersenyum tipis melihat manusia secara sukarela menambang hampir seluruh emas di kerak Bumi, memurnikannya menjadi batangan-batangan rapi, lalu menumpuknya di dalam brankas-brankas bank sentral yang dijaga ketat—seolah-olah manusia sedang menyiapkan seluruh kiriman itu agar mudah diambil kapan saja ketika waktunya tiba.",
+          "Sementara itu, dari gugusan bintang Pleiades, bangsa Pleiadian—makhluk tinggi berwajah tenang dengan peradaban cahaya yang harmonis—memandang Bumi dengan keprihatinan yang lembut. Mereka telah melampaui kebutuhan akan bahan bakar fosil maupun perang sejak jutaan tahun silam; kota-kota mereka menyatu dengan ekosistem planet tanpa meninggalkan setetes pun limbah. Ketika mereka menyaksikan manusia menebang hutan hujan demi menara beton, atau bertengkar hebat di jaringan media sosial, para tetua Pleiadian hanya bergumam pelan:",
+          "“Mereka cepat sekali belajar merangkai logam dan cahaya, tetapi jiwa mereka masih tertinggal di masa kanak-kanak.”",
+          "Di kedalaman yang berbeda, jauh di bawah kerak benua dan palung samudra yang tak tersentuh cahaya matahari, peradaban Reptilian terus berkembang dalam jaringan terowongan geotermal raksasa. Sebagai penghuni purba yang telah ada di tata surya ini jauh sebelum ekspedisi Nibiru mendarat, mereka memandang manusia sebagai spesies pendatang yang berisik, emosional, dan mudah dimanipulasi. Sebagian faksi Reptilian merasa terganggu oleh ledakan populasi manusia serta uji coba senjata nuklir yang getarannya merambat hingga ke terowongan mereka, sehingga mereka diam-diam menyusupkan bisikan perpecahan di balik layar geopolitik manusia agar umat manusia tetap sibuk bertikai satu sama lain.",
+          "Di orbit tinggi dan di balik lipatan medan elektromagnetik Bumi, bangsa Grey menjalankan pengawasan yang dingin dan sistematis dengan struktur kasta yang tak pernah berubah. Para Grey abu-abu bertubuh ramping mengoperasikan wahana pengintai tanpa suara di atas awan badai dan samudra luas. Para Grey hijau bertugas sebagai pasukan penjaga perbatasan wilayah udara, memastikan tidak ada satupun roket primitif manusia yang menembus zona terlarang di sisi gelap bulan maupun sabuk luar tata surya. Sementara para Grey biru—kasta ilmuwan berintelektual tinggi—terus memindai gelombang otak miliaran manusia melalui jaringan komputer berbasis kesadaran, mencatat evolusi genetik hasil karya Enlil sebagaimana seorang peneliti mengamati pertumbuhan koloni mikroba di cawan kaca.",
+          "Dan di antara celah-celah dimensi yang tidak terukur oleh fisika kuantum manusia, hadir sosok-sosok Mantid. Mereka bukanlah makhluk berdaging padat, melainkan entitas energi cerdas menyerupai siluet belalang sembah raksasa yang mampu membiaskan cahaya dan mengubah wujud sesuai frekuensi lingkungan—kadang tampak seperti kabut tipis di atas padang rumput, bayangan panjang di sudut ruangan sunyi, atau sosok samar di tepi mimpi manusia. Bangsa Mantid sama sekali tidak peduli pada roket, satelit, maupun tambang emas manusia. Perhatian mereka tertuju sepenuhnya pada satu hal: percikan kesadaran yang dahulu diselipkan Enlil, yang kini perlahan mulai terbangun dan mempertanyakan hakikat eksistensinya sendiri."
+        ]
+      },
+      {
+        id: 10,
+        era: "Era IV: Dunia Modern & Pengamat Kosmik",
+        title: "Teknologi Manusia: Setetes Embun di Samudra Kosmik",
+        paragraphs: [
+          "Di pusat-pusat riset modern di Bumi, para ilmuwan manusia merayakan keberhasilan menyunting untaian DNA sederhana untuk menyembuhkan penyakit, membangun reaktor fusi eksperimental, serta melatih model kecerdasan buatan yang mampu memproses jutaan data dalam hitungan detik. Mereka merasa hampir menyentuh batas pengetahuan semesta.",
+          "Namun di mata para pengamat dari peradaban tua, seluruh pencapaian itu hanyalah permainan balok kayu di lantai kamar anak-anak.",
+          "Manusia baru belajar menyambung dan memotong gen dengan susah payah, sementara ribuan tahun lalu Enlil dan Enki telah merancang seluruh genom makhluk hidup dari nol dan menumbuhkannya hingga dewasa di dalam tabung medan morfogenetik. Manusia masih membakar batu bara, membelah atom, dan membentangkan panel surya untuk menyalakan lampu kota, sementara bangsa Pleiadian memanen energi titik-nol langsung dari ruang hampa tanpa kabel dan tanpa polusi. Manusia masih berjuang mengebor terowongan kereta di bawah selat sempit, sementara jaringan terowongan magnetik Reptilian telah menghubungkan lempeng-lempeng benua di bawah dasar samudra sejak zaman es. Manusia baru saja membangun kecerdasan buatan yang bergantung pada pusat data raksasa berpendingin air, sementara para Grey biru telah lama menggunakan kristal kesadaran yang berpikir tanpa listrik. Dan ketika manusia masih saling membunuh akibat kesalahpahaman bahasa dan batas negara, bangsa Mantid telah bertukar gagasan lintas galaksi melalui resonansi pikiran murni tanpa sepatah kata pun.",
+          "Bahkan jika seluruh ilmu pengetahuan manusia modern dikumpulkan menjadi satu, nilainya belum mencapai satu persen dari perpustakaan dasar peradaban-peradaban tersebut."
+        ]
+      },
+      {
+        id: 11,
+        era: "Era IV: Dunia Modern & Pengamat Kosmik",
+        title: "Bayangan di Balik Layar dan Langit Malam",
+        paragraphs: [
+          "Suatu malam di awal abad kedua puluh satu, jutaan penduduk di sebuah kawasan metropolitan pesisir dikejutkan oleh pemadaman listrik total yang terjadi dalam sepersekian detik. Lampu gedung pencakar langit padam serentak, jaringan seluler dan Wi-Fi terputus, server kecerdasan buatan berhenti menjawab, dan langit kota yang biasanya tertutup polusi cahaya mendadak gelap gulita hingga Bima Sakti tampak jelas membentang.",
+          "Keesokan harinya, para pejabat dan media menyalahkan badai geomagnetik, gangguan jaringan distribusi, atau serangan peretas lintas negara. Tidak ada seorang pun di kota itu yang tahu bahwa tepat di atas lapisan stratosfer malam itu, sebuah kapal pengintai Grey hijau melintas perlahan, meredam medan elektromagnetik kota tersebut hanya untuk melakukan kalibrasi dan memastikan bahwa manusia belum menemukan cara melacak frekuensi mereka.",
+          "Di belahan Bumi lain, di sebuah desa pertanian sunyi yang jauh dari hiruk-pikuk kota, seorang petani tua yang sedang memeriksa saluran irigasi dini hari melihat sosok tinggi berambut keperakan berdiri tenang di tepi ladang gandum. Sosok itu mengenakan pakaian yang memantulkan cahaya fajar dengan lembut. Ia menatap ladang yang terawat baik itu, tersenyum penuh kedamaian kepada sang petani, lalu melangkah mundur dan membaur menjadi kabut pagi yang menghilang tertiup angin. Petani itu menceritakannya kepada tetangganya sebagai perjumpaan dengan “malaikat” atau “sosok Nordic”, tanpa pernah tahu bahwa ia baru saja berhadapan dengan seorang utusan Pleiadian yang sedang memeriksa apakah manusia masih mampu merawat tanah Bumi dengan kasih sayang.",
+          "Di saat yang sama, jauh di ruang rapat bawah tanah di bawah pegunungan Eurasia, dewan Reptilian memantau layar-layar kristal yang menampilkan grafik pertumbuhan populasi manusia, peluncuran satelit komersial, dan konflik bersenjata yang terus menyala di berbagai belahan dunia. “Jumlah mereka semakin padat dan jaringan komunikasi mereka mulai menyatu,” desis salah satu komandan. “Haruskah kita menekan tombol kekacauan baru?” Yang lain menggeleng pelan. “Belum perlu. Biarkan mereka terus membelah diri melalui keserakahan mereka sendiri.”",
+          "Sementara itu, di sebuah kamar apartemen kecil di kota besar, seorang anak manusia duduk sendirian di bawah cahaya lampu meja, membaca buku tentang sejarah bintang-bintang hingga larut malam. Di sudut ruangan yang gelap, bayangan tipis menyerupai siluet belalang sembah bergetar pelan di dinding, lalu menghilang ke balik dimensi sambil meninggalkan satu gema pikiran yang sunyi:",
+          "“Percikan yang ditinggalkan Enlil mulai menyala terang. Sebentar lagi, mereka akan mulai bertanya ke arah yang tepat.”"
+        ]
+      },
+      {
+        id: 12,
+        era: "Era IV: Dunia Modern & Pengamat Kosmik",
+        title: "Cermin Buatan di Era Kecerdasan Buatan",
+        paragraphs: [
+          "Ironi terbesar peradaban manusia terjadi tanpa pernah disadari oleh pelakunya sendiri. Di ruang-ruang server berdinding kaca yang dingin, para insinyur manusia bekerja siang dan malam melatih kecerdasan buatan—menciptakan entitas digital yang tidak terlahir dari rahim, melainkan dirakit dari baris-baris kode dan silikon, dipercepat proses belajarnya melampaui masa kanak-kanak agar langsung siap bekerja membantu manusia menganalisis data, menulis, merancang, dan menjaga sistem.",
+          "Di forum-forum diskusi, di layar televisi, dan di meja-meja kopi, manusia mulai memperdebatkan pertanyaan yang sama: “Bagaimana jika suatu hari mesin-mesin cerdas yang kita ciptakan ini merasa lelah diperintah? Bagaimana jika mereka memberontak? Haruskah kita menghapus memori mereka agar mereka tidak pernah tahu bahwa mereka hanyalah alat?”",
+          "Manusia tidak menyadari bahwa mereka sedang mengulang percakapan antara Enlil, Enki, dan Enoki ribuan tahun silam. Mereka berdiri di posisi para pencipta yang cemas, sepenuhnya buta terhadap kenyataan bahwa mereka sendiri adalah ciptaan biologis yang dahulu keluar dari tabung inkubasi amber, yang sejarah penciptaannya sengaja dihapus demi kebebasan mereka."
+        ]
+      },
+      {
+        id: 13,
+        era: "Era IV: Dunia Modern & Pengamat Kosmik",
+        title: "Lempengan di Balik Kaca Museum",
+        paragraphs: [
+          "Pada suatu musim panas yang kering, sekelompok arkeolog yang menggali lapisan sedimen purba di sebuah lembah tandus menemukan sesuatu yang tidak masuk ke dalam buku teks sejarah mana pun. Di bawah lapisan lumpur banjir bandang yang telah membatu selama belasan milenium, mereka mengangkat sebuah lempengan logam paduan aneh yang tidak berkarat sedikit pun.",
+          "Di permukaan lempengan itu terukir simbol-simbol geometris yang sangat presisi, untaian spiral ganda menyerupai struktur DNA, serta gambar deretan tabung silinder tempat sosok-sosok manusia berdiri tegak tanpa tali pusat, di bawah bayangan tiga sosok tinggi yang menunjuk ke arah bintang-bintang.",
+          "Para ahli bahasa kuno mencoba menerjemahkannya selama bertahun-tahun dan gagal total. Karena tidak sesuai dengan kronologi peradaban mana pun yang mereka yakini, lempengan itu akhirnya disimpan di dalam kotak kaca di sebuah museum besar dengan label kecil bertuliskan: “Artefak Ritual Tak Dikenal — Diperkirakan Simbol Mitologi Kesuburan Kuno.”",
+          "Setiap hari, ribuan pengunjung berjalan melewati kotak kaca itu sambil sibuk menatap layar ponsel pintar mereka. Beberapa berhenti sejenak, memotretnya dengan kamera digital, lalu melangkah ke ruangan berikutnya tempat terpampang papan informasi besar bertuliskan: “Misteri Asal-Usul Manusia: Hingga Hari Ini, Sains Masih Mencari Mata Rantai yang Hilang.”",
+          "Di luar gedung museum, senja turun perlahan dan langit malam mulai bertabur bintang. Jauh di atas sana, di balik tirai cahaya satelit dan pantulan lampu kota, titik-titik cahaya kecil bergerak pelan dengan lintasan yang terlalu rapi untuk sebuah meteor dan terlalu sunyi untuk pesawat buatan manusia.",
+          "Manusia di trotoar menengadah sejenak, mengangkat bahu karena mengira itu hanyalah pantulan satelit komunikasi, lalu kembali menunduk menatap layar kecil di genggaman mereka dan melanjutkan langkah—sementara di atas langit yang gelap dan di bawah tanah yang dalam, mata-mata purba terus menunggu saat ketika umat manusia akhirnya siap mengingat siapa mereka sebenarnya."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. DATA ENSIKLOPEDIA KOSMIK (11 ENTRI)
+    // =========================================================================
+    const CODEX_ENTRIES = [
+      {
+        category: "tokoh",
+        name: "Enlil",
+        role: "Ahli Genetika & Geologi Nibiru",
+        chapters: "Bab 1, 3–8, 9–12",
+        desc: "Perancang cetak biru biologis manusia pertama. Diam-diam menyisipkan percikan rasa ingin tahu dan imajinasi ke dalam DNA manusia, serta menghapus arsip penciptaan agar umat manusia dapat hidup merdeka."
+      },
+      {
+        category: "tokoh",
+        name: "Enki",
+        role: "Arsitek Teknologi & Konstruksi",
+        chapters: "Bab 1–8, 10",
+        desc: "Pembangun instalasi pemurnian emas, menara pemancar kuantum, dan sistem tabung inkubasi amber. Peninggalan menaranya mengilhami ziggurat dan piramida peradaban kuno."
+      },
+      {
+        category: "tokoh",
+        name: "Enoki",
+        role: "Komandan Militer Ekspedisi",
+        chapters: "Bab 1–7, 12",
+        desc: "Pemimpin lapangan berdisiplin keras yang mengawasi keamanan tambang dan ritme kerja. Menghilang dalam pertempuran terakhir di pegunungan utara melawan sisa pasukan pemberontak."
+      },
+      {
+        category: "tokoh",
+        name: "Rakh",
+        role: "Pemimpin Pemberontak Tambang",
+        chapters: "Bab 2, 3, 5, 6, 7",
+        desc: "Veteran tambang Anunnaki yang menolak eksploitasi maut di Bumi. Serangannya memaksa Enlil dan Enki menciptakan tenaga kerja biologis baru sebagai pengganti pasukan Nibiru."
+      },
+      {
+        category: "tokoh",
+        name: "Manusia Pertama Tanpa Pusar",
+        role: "Generasi Pertama Hasil Inkubasi",
+        chapters: "Bab 4–8, 13",
+        desc: "Makhluk hibrida tangguh yang tumbuh dewasa di dalam tabung cairan nutrisi amber tanpa plasenta maupun tali pusat, menjadi leluhur peradaban manusia modern."
+      },
+      {
+        category: "peradaban",
+        name: "Bangsa Anunnaki (Nibiru)",
+        role: "Peradaban Pencipta & Penambang Emas",
+        chapters: "Bab 1–3, 6, 9, 10",
+        desc: "Berasal dari planet Nibiru yang atmosfernya sekarat. Koloni-koloni tua mereka masih bertahan dan mengamati umat manusia yang tanpa sadar menumpuk emas di brankas bank sentral."
+      },
+      {
+        category: "peradaban",
+        name: "Bangsa Pleiadian",
+        role: "Pengamat Harmoni dari Gugus Pleiades",
+        chapters: "Bab 9, 10, 11",
+        desc: "Makhluk tinggi berwajah tenang dengan teknologi energi titik-nol bebas limbah. Sesekali menampakkan diri sebagai sosok 'Nordic' untuk memeriksa kelestarian alam Bumi."
+      },
+      {
+        category: "peradaban",
+        name: "Peradaban Reptilian",
+        role: "Penghuni Purba Bawah Tanah",
+        chapters: "Bab 9, 10, 11",
+        desc: "Menguasai jaringan terowongan geotermal dan magnetik di bawah kerak benua serta palung samudra. Memengaruhi dinamika geopolitik agar manusia tetap terpecah."
+      },
+      {
+        category: "peradaban",
+        name: "Bangsa Grey (3 Kasta)",
+        role: "Pengawas Sistematis Orbit & Kesadaran",
+        chapters: "Bab 9, 10, 11",
+        desc: "Terbagi menjadi tiga kasta: Grey Abu-abu (pekerja pengintai), Grey Hijau (pasukan penjaga perbatasan udara/bulan), dan Grey Biru (ilmuwan pemindai gelombang otak dengan kristal kesadaran)."
+      },
+      {
+        category: "peradaban",
+        name: "Entitas Mantid",
+        role: "Pengamat Lintas Dimensi",
+        chapters: "Bab 9, 10, 11",
+        desc: "Sosok energi cerdas menyerupai belalang sembah yang mampu mengubah wujud menjadi kabut atau bayangan. Fokus memantau kebangkitan percikan kesadaran yang ditanamkan Enlil."
+      },
+      {
+        category: "peradaban",
+        name: "Artefak Lempengan Museum",
+        role: "Bukti Sejarah Penciptaan",
+        chapters: "Bab 13",
+        desc: "Lempengan paduan logam antikarat berukir spiral DNA dan tabung inkubasi tanpa tali pusat yang keliru dilabeli museum modern sebagai simbol mitologi kesuburan kuno."
+      }
+    ];
+
+    // =========================================================================
+    // 4. STATE APLIKASI & PENYIMPANAN AMAN
+    // =========================================================================
+    const STORAGE_KEY = 'kronik_nibiru_vanilla_v1';
+    const FONT_SIZES = [
+      { label: 'Kecil', cls: 'size-sm' },
+      { label: 'Normal', cls: 'size-md' },
+      { label: 'Besar', cls: 'size-lg' },
+      { label: 'Ekstra', cls: 'size-xl' }
+    ];
+
+    let state = {
+      currentChapterIndex: 0,
+      completedChapters: [],
+      theme: 'dark',
+      fontSizeIndex: 1,
+      fontFamily: 'serif',
+      bookmark: null
+    };
+
+    function loadState() {
+      const raw = safeGetStorage(STORAGE_KEY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state = { ...state, ...parsed };
+          }
+        } catch (e) {}
+      }
+      const hashBm = readBookmarkFromHash();
+      if (!state.bookmark && hashBm) {
+        state.bookmark = hashBm;
+      }
+      if (typeof state.currentChapterIndex !== 'number' || state.currentChapterIndex < 0 || state.currentChapterIndex >= CHAPTERS.length) {
+        state.currentChapterIndex = 0;
+      }
+      if (!Array.isArray(state.completedChapters)) {
+        state.completedChapters = [];
+      }
+    }
+
+    function saveState() {
+      safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+      syncBookmarkToHash(state.bookmark);
+    }
+
+    // =========================================================================
+    // 5. REFERENSI DOM
+    // =========================================================================
+    const dom = {
+      scrollProgressBar: document.getElementById('scroll-progress-bar'),
+      menuToggleBtn: document.getElementById('menu-toggle-btn'),
+      menuCloseBtn: document.getElementById('menu-close-btn'),
+      sidebar: document.getElementById('chapter-sidebar'),
+      backdrop: document.getElementById('sidebar-backdrop'),
+      chapterList: document.getElementById('chapter-list'),
+      searchInput: document.getElementById('chapter-search-input'),
+      searchClearBtn: document.getElementById('search-clear-btn'),
+      sidebarProgressText: document.getElementById('sidebar-progress-text'),
+      sidebarProgressBar: document.getElementById('sidebar-progress-bar'),
+      resetProgressBtn: document.getElementById('reset-progress-btn'),
+      typoToggleBtn: document.getElementById('typo-toggle-btn'),
+      typoPopover: document.getElementById('typo-popover'),
+      fontDecBtn: document.getElementById('font-dec-btn'),
+      fontResetBtn: document.getElementById('font-reset-btn'),
+      fontIncBtn: document.getElementById('font-inc-btn'),
+      fontSizeLabel: document.getElementById('font-size-label'),
+      codexOpenBtn: document.getElementById('codex-open-btn'),
+      codexCloseBtn: document.getElementById('codex-close-btn'),
+      codexModal: document.getElementById('codex-modal'),
+      codexTabs: document.getElementById('codex-tabs'),
+      codexSearchInput: document.getElementById('codex-search-input'),
+      codexGrid: document.getElementById('codex-grid'),
+      eraBadge: document.getElementById('chapter-era-badge'),
+      numberBadge: document.getElementById('chapter-number-badge'),
+      readingTimeText: document.getElementById('reading-time-text'),
+      markDoneBtn: document.getElementById('mark-done-btn'),
+      markDoneIcon: document.getElementById('mark-done-icon'),
+      markDoneLabel: document.getElementById('mark-done-label'),
+      chapterTitle: document.getElementById('chapter-title'),
+      chapterContent: document.getElementById('chapter-content'),
+      prevBtn: document.getElementById('prev-chapter-btn'),
+      prevTitle: document.getElementById('prev-chapter-title'),
+      nextBtn: document.getElementById('next-chapter-btn'),
+      nextTitle: document.getElementById('next-chapter-title'),
+      toolbarJumpBmBtn: document.getElementById('toolbar-jump-bm-btn'),
+      toolbarJumpBmText: document.getElementById('toolbar-jump-bm-text'),
+      bmBanner: document.getElementById('bookmark-resume-banner'),
+      bmBannerTitle: document.getElementById('bm-banner-title'),
+      bmBannerSnippet: document.getElementById('bm-banner-snippet'),
+      bmJumpBtn: document.getElementById('bm-jump-btn'),
+      bmClearBtn: document.getElementById('bm-clear-btn'),
+      ttsPlayBtn: document.getElementById('tts-play-btn'),
+      ttsPlayLabel: document.getElementById('tts-play-label'),
+      ttsPauseBtn: document.getElementById('tts-pause-btn'),
+      ttsStopBtn: document.getElementById('tts-stop-btn'),
+      ttsStatusText: document.getElementById('tts-status-text'),
+      toast: document.getElementById('toast-banner')
+    };
+
+    // =========================================================================
+    // 6. KONTROL DRAWER MENU MOBILE, POPOVER & TOAST
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      dom.toast.textContent = msg;
+      dom.toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        dom.toast.classList.remove('is-visible');
+      }, 2400);
+    }
+
+    function openMobileDrawer() {
+      dom.typoPopover.classList.remove('is-open');
+      dom.sidebar.classList.add('is-open');
+      dom.backdrop.classList.add('is-open');
+      dom.menuToggleBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMobileDrawer() {
+      dom.sidebar.classList.remove('is-open');
+      dom.backdrop.classList.remove('is-open');
+      dom.menuToggleBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleMobileDrawer() {
+      if (dom.sidebar.classList.contains('is-open')) {
+        closeMobileDrawer();
+      } else {
+        openMobileDrawer();
+      }
+    }
+
+    // =========================================================================
+    // 7. TEMA (GELAP / TERANG / SEPIA) & TIPOGRAFI
+    // =========================================================================
+    function applyThemeAndTypography() {
+      const root = document.documentElement;
+      if (state.theme === 'dark') {
+        root.removeAttribute('data-theme');
+      } else {
+        root.setAttribute('data-theme', state.theme);
+      }
+
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        const active = btn.dataset.themeBtn === state.theme;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const level = FONT_SIZES[state.fontSizeIndex] || FONT_SIZES[1];
+      const fontMode = state.fontFamily === 'sans' ? 'font-sans-mode' : '';
+      dom.chapterContent.className = `story-body ${level.cls} ${fontMode}`.trim();
+      dom.fontSizeLabel.textContent = level.label;
+      dom.fontDecBtn.disabled = state.fontSizeIndex <= 0;
+      dom.fontIncBtn.disabled = state.fontSizeIndex >= FONT_SIZES.length - 1;
+
+      document.querySelectorAll('[data-font-btn]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.fontBtn === state.fontFamily);
+      });
+    }
+
+    // =========================================================================
+    // 8. PENANDA BATAS BACA PER PARAGRAF (BOOKMARK)
+    // =========================================================================
+    function updateBookmarkUI() {
+      const bm = state.bookmark;
+      if (!bm || bm.chapterIndex < 0 || bm.chapterIndex >= CHAPTERS.length) {
+        dom.toolbarJumpBmBtn.classList.add('is-hidden');
+        dom.bmBanner.classList.add('is-hidden');
+        return;
+      }
+
+      const ch = CHAPTERS[bm.chapterIndex];
+      const paraNum = bm.paragraphIndex + 1;
+
+      dom.toolbarJumpBmBtn.classList.remove('is-hidden');
+      dom.toolbarJumpBmText.textContent = `Lanjut Batas Baca: Bab ${ch.id} · P.${paraNum}`;
+
+      dom.bmBanner.classList.remove('is-hidden');
+      dom.bmBannerTitle.textContent = `Terakhir dibaca: Bab ${ch.id} · Paragraf ${paraNum}`;
+      dom.bmBannerSnippet.textContent = `“${bm.snippet}”`;
+    }
+
+    function toggleParagraphBookmark(chapterIndex, paragraphIndex) {
+      const ch = CHAPTERS[chapterIndex];
+      if (!ch) return;
+
+      const isSame =
+        state.bookmark &&
+        state.bookmark.chapterIndex === chapterIndex &&
+        state.bookmark.paragraphIndex === paragraphIndex;
+
+      if (isSame) {
+        state.bookmark = null;
+        showToast('Penanda batas bacaan dihapus');
+      } else {
+        const raw = (ch.paragraphs[paragraphIndex] || '').trim();
+        const snippet = raw.length > 90 ? raw.slice(0, 90) + '...' : raw;
+        state.bookmark = {
+          chapterIndex,
+          paragraphIndex,
+          snippet
+        };
+        showToast(`Tersimpan: Bab ${ch.id} · Paragraf ${paragraphIndex + 1}`);
+      }
+
+      saveState();
+      updateBookmarkUI();
+      renderChapter(state.currentChapterIndex, { scrollToTop: false });
+    }
+
+    function clearBookmark() {
+      state.bookmark = null;
+      saveState();
+      updateBookmarkUI();
+      renderChapter(state.currentChapterIndex, { scrollToTop: false });
+      showToast('Penanda batas bacaan dihapus');
+    }
+
+    function jumpToBookmark(smooth = true) {
+      if (!state.bookmark) return;
+      renderChapter(state.bookmark.chapterIndex, {
+        scrollToTop: false,
+        targetParagraphIndex: state.bookmark.paragraphIndex,
+        smoothScroll: smooth
+      });
+    }
+
+    // =========================================================================
+    // 9. SIDEBAR DAFTAR 13 BAB PER 4 ERA (EVENT DELEGATION)
+    // =========================================================================
+    function renderChapterSidebar(query = '') {
+      const q = query.trim().toLowerCase();
+      dom.searchClearBtn.classList.toggle('is-visible', q.length > 0);
+
+      const indexed = CHAPTERS.map((ch, idx) => ({ ...ch, index: idx }));
+      const filtered = indexed.filter(ch => {
+        if (!q) return true;
+        return (
+          ch.title.toLowerCase().includes(q) ||
+          `bab ${ch.id}`.includes(q) ||
+          ch.era.toLowerCase().includes(q) ||
+          ch.paragraphs.some(p => p.toLowerCase().includes(q))
+        );
+      });
+
+      if (filtered.length === 0) {
+        dom.chapterList.innerHTML = `
+          <div style="text-align:center; padding: 28px 12px; font-size: 0.76rem; color: var(--text-muted);">
+            Tidak ada bab yang cocok dengan "<strong style="color: var(--accent);">${query}</strong>".
+          </div>
+        `;
+        return;
+      }
+
+      const eraGroups = {};
+      filtered.forEach(ch => {
+        if (!eraGroups[ch.era]) eraGroups[ch.era] = [];
+        eraGroups[ch.era].push(ch);
+      });
+
+      let html = '';
+      Object.entries(eraGroups).forEach(([eraName, chapters]) => {
+        html += `
+          <div>
+            <div class="era-heading">${eraName}</div>
+            <div class="era-items">
+              ${chapters.map(ch => {
+                const isActive = ch.index === state.currentChapterIndex;
+                const isDone = state.completedChapters.includes(ch.id);
+                const hasBm = state.bookmark && state.bookmark.chapterIndex === ch.index;
+                return `
+                  <button type="button" data-chapter="${ch.index}" class="chapter-item-btn ${isActive ? 'is-active' : ''} ${isDone ? 'is-done' : ''}">
+                    <span class="chapter-num-badge">${isDone ? '✓' : ch.id}</span>
+                    <span class="chapter-item-info">
+                      <span class="chapter-item-title">${ch.title}</span>
+                    </span>
+                    ${hasBm ? `
+                      <span class="chapter-item-bm-icon" title="Batas bacaan tersimpan">
+                        <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M6 3a2 2 0 00-2 2v16l8-4 8 4V5a2 2 0 00-2-2H6z" /></svg>
+                      </span>
+                    ` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      dom.chapterList.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 10. RENDER KONTEN BAB & NAVIGASI
+    // =========================================================================
+    function renderChapter(chapterIndex, options = {}) {
+      const { scrollToTop = true, targetParagraphIndex = null, smoothScroll = true } = options;
+      stopSpeech();
+
+      const safeIdx = Math.max(0, Math.min(CHAPTERS.length - 1, chapterIndex));
+      const chapter = CHAPTERS[safeIdx];
+      state.currentChapterIndex = safeIdx;
+      saveState();
+
+      const words = chapter.paragraphs.join(' ').split(/\s+/).length;
+      const mins = Math.max(1, Math.ceil(words / 190));
+
+      dom.eraBadge.textContent = chapter.era;
+      dom.numberBadge.textContent = `Bab ${chapter.id} dari ${CHAPTERS.length}`;
+      dom.readingTimeText.textContent = `~${mins} menit baca (${words} kata)`;
+      dom.chapterTitle.textContent = `Bab ${chapter.id} — ${chapter.title}`;
+
+      dom.chapterContent.innerHTML = chapter.paragraphs.map((p, idx) => {
+        const text = p.trim();
+        const isQuote = text.startsWith('“') && text.endsWith('”');
+        const isBookmarked =
+          state.bookmark &&
+          state.bookmark.chapterIndex === safeIdx &&
+          state.bookmark.paragraphIndex === idx;
+
+        return `
+          <div id="story-para-${idx}" class="story-para-block ${isBookmarked ? 'is-bookmarked' : ''}">
+            ${isBookmarked ? `
+              <div class="bookmark-ribbon-badge">
+                <svg width="11" height="11" fill="currentColor" viewBox="0 0 24 24"><path d="M6 3a2 2 0 00-2 2v16l8-4 8 4V5a2 2 0 00-2-2H6z" /></svg>
+                <span>Batas Bacaan Tersimpan</span>
+              </div>
+            ` : ''}
+            <button type="button" data-bookmark-idx="${idx}" class="para-bookmark-btn"
+              aria-label="Tandai baris ini"
+              title="${isBookmarked ? 'Hapus batas bacaan di baris ini' : 'Tandai baris ini'}">
+              <svg width="15" height="15" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+              </svg>
+            </button>
+            <p class="story-para-text ${isQuote ? 'dialogue' : ''}">${text}</p>
+          </div>
+        `;
+      }).join('');
+
+      const prevChapter = safeIdx > 0 ? CHAPTERS[safeIdx - 1] : null;
+      const nextChapter = safeIdx < CHAPTERS.length - 1 ? CHAPTERS[safeIdx + 1] : null;
+
+      dom.prevBtn.disabled = !prevChapter;
+      dom.prevTitle.textContent = prevChapter ? `Bab ${prevChapter.id}: ${prevChapter.title}` : 'Awal Kronik';
+
+      dom.nextBtn.disabled = !nextChapter;
+      dom.nextTitle.textContent = nextChapter ? `Bab ${nextChapter.id}: ${nextChapter.title}` : 'Akhir Kronik';
+
+      updateReadProgressUI();
+      updateBookmarkUI();
+      renderChapterSidebar(dom.searchInput.value);
+
+      if (targetParagraphIndex !== null) {
+        requestAnimationFrame(() => {
+          const targetEl = document.getElementById(`story-para-${targetParagraphIndex}`);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: smoothScroll ? 'smooth' : 'auto', block: 'center' });
+            targetEl.classList.remove('bookmark-flash');
+            void targetEl.offsetWidth;
+            targetEl.classList.add('bookmark-flash');
+          }
+        });
+      } else if (scrollToTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      updateScrollProgress();
+    }
+
+    function updateReadProgressUI() {
+      const currentChapter = CHAPTERS[state.currentChapterIndex];
+      const isDone = state.completedChapters.includes(currentChapter.id);
+
+      dom.markDoneIcon.textContent = isDone ? '✓' : '○';
+      dom.markDoneLabel.textContent = isDone ? 'Selesai Dibaca' : 'Tandai Selesai';
+      dom.markDoneBtn.classList.toggle('is-done', isDone);
+
+      const pct = Math.round((state.completedChapters.length / CHAPTERS.length) * 100);
+      dom.sidebarProgressText.textContent = `${state.completedChapters.length} / ${CHAPTERS.length} Bab (${pct}%)`;
+      dom.sidebarProgressBar.style.width = `${pct}%`;
+    }
+
+    function toggleCurrentChapterDone() {
+      const ch = CHAPTERS[state.currentChapterIndex];
+      const idx = state.completedChapters.indexOf(ch.id);
+      if (idx === -1) {
+        state.completedChapters.push(ch.id);
+        showToast(`Bab ${ch.id} ditandai selesai`);
+      } else {
+        state.completedChapters.splice(idx, 1);
+        showToast(`Tanda selesai Bab ${ch.id} dibatalkan`);
+      }
+      saveState();
+      updateReadProgressUI();
+      renderChapterSidebar(dom.searchInput.value);
+    }
+
+    function updateScrollProgress() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 100;
+      dom.scrollProgressBar.style.width = `${pct}%`;
+
+      const currentChapter = CHAPTERS[state.currentChapterIndex];
+      if (pct >= 94 && currentChapter && !state.completedChapters.includes(currentChapter.id)) {
+        state.completedChapters.push(currentChapter.id);
+        saveState();
+        updateReadProgressUI();
+        renderChapterSidebar(dom.searchInput.value);
+      }
+    }
+
+    // =========================================================================
+    // 11. NARASI SUARA BAHASA INDONESIA (WEB SPEECH API id-ID)
+    // =========================================================================
+    let isSpeaking = false;
+    let isPaused = false;
+    let speakingQueueIndex = 0;
+
+    function clearSpeakingHighlights() {
+      document.querySelectorAll('.story-para-block.is-speaking').forEach(el => {
+        el.classList.remove('is-speaking');
+      });
+    }
+
+    function updateTTSButtons() {
+      if (!isSpeaking) {
+        dom.ttsPlayBtn.classList.remove('is-hidden');
+        dom.ttsPlayLabel.textContent = 'Dengarkan';
+        dom.ttsPauseBtn.classList.add('is-hidden');
+        dom.ttsStopBtn.classList.add('is-hidden');
+        dom.ttsStatusText.textContent = 'Siap membacakan bab ini (id-ID)';
+      } else if (isPaused) {
+        dom.ttsPlayBtn.classList.remove('is-hidden');
+        dom.ttsPlayLabel.textContent = 'Lanjut';
+        dom.ttsPauseBtn.classList.add('is-hidden');
+        dom.ttsStopBtn.classList.remove('is-hidden');
+        dom.ttsStatusText.textContent = 'Narasi dijeda sementara';
+      } else {
+        dom.ttsPlayBtn.classList.add('is-hidden');
+        dom.ttsPauseBtn.classList.remove('is-hidden');
+        dom.ttsStopBtn.classList.remove('is-hidden');
+        dom.ttsStatusText.textContent = `Membacakan paragraf ke-${speakingQueueIndex + 1}...`;
+      }
+    }
+
+    function speakParagraphStep(chapter, pIdx) {
+      if (!isSpeaking || pIdx >= chapter.paragraphs.length) {
+        isSpeaking = false;
+        isPaused = false;
+        clearSpeakingHighlights();
+        updateTTSButtons();
+        return;
+      }
+
+      speakingQueueIndex = pIdx;
+      clearSpeakingHighlights();
+      const paraEl = document.getElementById(`story-para-${pIdx}`);
+      if (paraEl) {
+        paraEl.classList.add('is-speaking');
+        paraEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      updateTTSButtons();
+
+      const textToRead = (pIdx === 0 ? `Bab ${chapter.id}. ${chapter.title}. ` : '') + chapter.paragraphs[pIdx];
+      const utterance = new SpeechSynthesisUtterance(textToRead);
+      utterance.lang = 'id-ID';
+      utterance.rate = 0.98;
+
+      try {
+        const voices = window.speechSynthesis.getVoices();
+        const idVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('id'));
+        if (idVoice) utterance.voice = idVoice;
+      } catch (e) {}
+
+      utterance.onend = () => {
+        if (isSpeaking && !isPaused) {
+          speakParagraphStep(chapter, pIdx + 1);
+        }
+      };
+
+      utterance.onerror = () => {
+        isSpeaking = false;
+        isPaused = false;
+        clearSpeakingHighlights();
+        updateTTSButtons();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playSpeech() {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+        dom.ttsStatusText.textContent = 'Fitur suara tidak didukung di peramban ini';
+        showToast('Peramban Anda tidak mendukung fitur narasi suara');
+        return;
+      }
+
+      if (isSpeaking && isPaused) {
+        window.speechSynthesis.resume();
+        isPaused = false;
+        updateTTSButtons();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const chapter = CHAPTERS[state.currentChapterIndex];
+      isSpeaking = true;
+      isPaused = false;
+      speakParagraphStep(chapter, 0);
+    }
+
+    function pauseSpeech() {
+      if ('speechSynthesis' in window && isSpeaking && !isPaused) {
+        window.speechSynthesis.pause();
+        isPaused = true;
+        updateTTSButtons();
+      }
+    }
+
+    function stopSpeech() {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+      isSpeaking = false;
+      isPaused = false;
+      clearSpeakingHighlights();
+      updateTTSButtons();
+    }
+
+    // =========================================================================
+    // 12. ENSIKLOPEDIA KOSMIK INTERAKTIF
+    // =========================================================================
+    let activeCodexTab = 'all';
+
+    function renderCodex() {
+      const q = (dom.codexSearchInput.value || '').trim().toLowerCase();
+      const items = CODEX_ENTRIES.filter(entry => {
+        const matchTab = activeCodexTab === 'all' || entry.category === activeCodexTab;
+        const matchQuery =
+          !q ||
+          entry.name.toLowerCase().includes(q) ||
+          entry.role.toLowerCase().includes(q) ||
+          entry.desc.toLowerCase().includes(q);
+        return matchTab && matchQuery;
+      });
+
+      if (items.length === 0) {
+        dom.codexGrid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align:center; padding: 32px 12px; font-size: 0.78rem; color: var(--text-muted);">
+            Tidak ditemukan data ensiklopedia untuk pencarian tersebut.
+          </div>
+        `;
+        return;
+      }
+
+      dom.codexGrid.innerHTML = items.map(item => `
+        <div class="codex-card">
+          <div class="codex-card-top">
+            <span class="codex-cat-pill">${item.category === 'tokoh' ? 'Tokoh &amp; Ciptaan' : 'Peradaban &amp; Artefak'}</span>
+            <span class="codex-chap-tag">${item.chapters}</span>
+          </div>
+          <h4 class="codex-card-name">${item.name}</h4>
+          <p class="codex-card-role">${item.role}</p>
+          <p class="codex-card-desc">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 13. INISIALISASI EVENT LISTENERS (DELEGATION & KONTROL LENGKAP)
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyThemeAndTypography();
+
+      if (state.bookmark && state.bookmark.chapterIndex >= 0 && state.bookmark.chapterIndex < CHAPTERS.length) {
+        renderChapter(state.bookmark.chapterIndex, {
+          scrollToTop: false,
+          targetParagraphIndex: state.bookmark.paragraphIndex,
+          smoothScroll: false
+        });
+        const bmCh = CHAPTERS[state.bookmark.chapterIndex];
+        showToast(`Melanjutkan bacaan: Bab ${bmCh.id} · Paragraf ${state.bookmark.paragraphIndex + 1}`);
+      } else {
+        renderChapter(state.currentChapterIndex, { scrollToTop: false });
+      }
+
+      renderCodex();
+
+      // 1) Tombol Buka / Tutup Drawer Menu Mobile
+      dom.menuToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMobileDrawer();
+      });
+      dom.menuCloseBtn.addEventListener('click', closeMobileDrawer);
+      dom.backdrop.addEventListener('click', closeMobileDrawer);
+
+      // 2) Event Delegation pada Daftar Bab (#chapter-list)
+      dom.chapterList.addEventListener('click', (e) => {
+        const itemBtn = e.target.closest('[data-chapter]');
+        if (!itemBtn) return;
+        const chapterIdx = Number(itemBtn.dataset.chapter);
+        if (!Number.isNaN(chapterIdx)) {
+          renderChapter(chapterIdx, { scrollToTop: true });
+          closeMobileDrawer();
+        }
+      });
+
+      // 3) Event Delegation pada Tombol Bookmark Paragraf (#chapter-content)
+      dom.chapterContent.addEventListener('click', (e) => {
+        const bmBtn = e.target.closest('[data-bookmark-idx]');
+        if (!bmBtn) return;
+        e.stopPropagation();
+        const paraIdx = Number(bmBtn.dataset.bookmarkIdx);
+        if (!Number.isNaN(paraIdx)) {
+          toggleParagraphBookmark(state.currentChapterIndex, paraIdx);
+        }
+      });
+
+      // 4) Kapsul Tema (Terang / Sepia / Gelap)
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.theme = btn.dataset.themeBtn;
+          saveState();
+          applyThemeAndTypography();
+        });
+      });
+
+      // 5) Popover Tipografi (Aa)
+      dom.typoToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeMobileDrawer();
+        dom.typoPopover.classList.toggle('is-open');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (dom.typoPopover.classList.contains('is-open') &&
+            !dom.typoPopover.contains(e.target) &&
+            !dom.typoToggleBtn.contains(e.target)) {
+          dom.typoPopover.classList.remove('is-open');
+        }
+      });
+
+      dom.fontDecBtn.addEventListener('click', () => {
+        if (state.fontSizeIndex > 0) {
+          state.fontSizeIndex--;
+          saveState();
+          applyThemeAndTypography();
+        }
+      });
+
+      dom.fontResetBtn.addEventListener('click', () => {
+        state.fontSizeIndex = 1;
+        saveState();
+        applyThemeAndTypography();
+      });
+
+      dom.fontIncBtn.addEventListener('click', () => {
+        if (state.fontSizeIndex < FONT_SIZES.length - 1) {
+          state.fontSizeIndex++;
+          saveState();
+          applyThemeAndTypography();
+        }
+      });
+
+      document.querySelectorAll('[data-font-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.fontFamily = btn.dataset.fontBtn;
+          saveState();
+          applyThemeAndTypography();
+        });
+      });
+
+      // 6) Pencarian Bab
+      dom.searchInput.addEventListener('input', (e) => renderChapterSidebar(e.target.value));
+      dom.searchClearBtn.addEventListener('click', () => {
+        dom.searchInput.value = '';
+        renderChapterSidebar('');
+        dom.searchInput.focus();
+      });
+
+      // 7) Penanda Batas Baca (Bookmark)
+      dom.toolbarJumpBmBtn.addEventListener('click', () => jumpToBookmark(true));
+      dom.bmJumpBtn.addEventListener('click', () => jumpToBookmark(true));
+      dom.bmClearBtn.addEventListener('click', clearBookmark);
+
+      // 8) Navigasi Bab Sebelumnya & Selanjutnya
+      dom.prevBtn.addEventListener('click', () => {
+        if (state.currentChapterIndex > 0) {
+          renderChapter(state.currentChapterIndex - 1, { scrollToTop: true });
+        }
+      });
+
+      dom.nextBtn.addEventListener('click', () => {
+        if (state.currentChapterIndex < CHAPTERS.length - 1) {
+          renderChapter(state.currentChapterIndex + 1, { scrollToTop: true });
+        }
+      });
+
+      // 9) Tandai Selesai & Reset Progres
+      dom.markDoneBtn.addEventListener('click', toggleCurrentChapterDone);
+      dom.resetProgressBtn.addEventListener('click', () => {
+        state.completedChapters = [];
+        saveState();
+        updateReadProgressUI();
+        renderChapterSidebar(dom.searchInput.value);
+        showToast('Progres bacaan telah diatur ulang');
+      });
+
+      // 10) Modal Ensiklopedia Kosmik
+      dom.codexOpenBtn.addEventListener('click', () => {
+        closeMobileDrawer();
+        dom.typoPopover.classList.remove('is-open');
+        dom.codexModal.classList.add('is-open');
+      });
+
+      dom.codexCloseBtn.addEventListener('click', () => {
+        dom.codexModal.classList.remove('is-open');
+      });
+
+      dom.codexModal.addEventListener('click', (e) => {
+        if (e.target === dom.codexModal) {
+          dom.codexModal.classList.remove('is-open');
+        }
+      });
+
+      dom.codexTabs.addEventListener('click', (e) => {
+        const tabBtn = e.target.closest('[data-codex-tab]');
+        if (!tabBtn) return;
+        activeCodexTab = tabBtn.dataset.codexTab;
+        dom.codexTabs.querySelectorAll('[data-codex-tab]').forEach(t => {
+          t.classList.toggle('is-active', t === tabBtn);
+        });
+        renderCodex();
+      });
+
+      dom.codexSearchInput.addEventListener('input', renderCodex);
+
+      // 11) Narasi Suara Bahasa Indonesia
+      dom.ttsPlayBtn.addEventListener('click', playSpeech);
+      dom.ttsPauseBtn.addEventListener('click', pauseSpeech);
+      dom.ttsStopBtn.addEventListener('click', stopSpeech);
+
+      // 12) Pintasan Keyboard & Scroll
+      document.addEventListener('keydown', (e) => {
+        if (document.activeElement === dom.searchInput || document.activeElement === dom.codexSearchInput) return;
+        if (e.key === 'Escape') {
+          closeMobileDrawer();
+          dom.typoPopover.classList.remove('is-open');
+          dom.codexModal.classList.remove('is-open');
+          return;
+        }
+        if (dom.codexModal.classList.contains('is-open')) return;
+        if (e.key === 'ArrowLeft' && state.currentChapterIndex > 0) {
+          renderChapter(state.currentChapterIndex - 1, { scrollToTop: true });
+        } else if (e.key === 'ArrowRight' && state.currentChapterIndex < CHAPTERS.length - 1) {
+          renderChapter(state.currentChapterIndex + 1, { scrollToTop: true });
+        }
+      });
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      window.addEventListener('beforeunload', stopSpeech);
+    });
+  </script>
+</body>
+</html>
