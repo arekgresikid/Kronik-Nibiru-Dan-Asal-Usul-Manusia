@@ -387,8 +387,6 @@ export default function App() {
         progressBarRef={progressBarRef}
         isSidebarOpen={isSidebarOpen}
         onToggleSidebar={handleToggleSidebar}
-        theme={state.theme}
-        onChangeTheme={handleChangeTheme}
         isTypoOpen={isTypoOpen}
         onToggleTypo={handleToggleTypo}
         onCloseTypo={handleCloseTypo}
@@ -411,6 +409,8 @@ export default function App() {
           onSearchChange={setSearchQuery}
           onSelectChapter={selectChapter}
           onResetProgress={handleResetProgress}
+          theme={state.theme}
+          onChangeTheme={handleChangeTheme}
           isOpen={isSidebarOpen}
           onClose={handleCloseSidebar}
         />

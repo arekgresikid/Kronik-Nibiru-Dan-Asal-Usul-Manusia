@@ -1,14 +1,12 @@
 import {memo, useEffect, useRef, type RefObject} from 'react';
-import {Feather, Menu, Moon, Orbit, Sun} from 'lucide-react';
-import type {FontFamilyMode, ThemeMode} from '../types/reader';
+import {Menu, Orbit} from 'lucide-react';
+import type {FontFamilyMode} from '../types/reader';
 import {FONT_SIZES} from '../utils/storage';
 
 interface HeaderBarProps {
   progressBarRef: RefObject<HTMLDivElement | null>;
   isSidebarOpen: boolean;
   onToggleSidebar: () => void;
-  theme: ThemeMode;
-  onChangeTheme: (theme: ThemeMode) => void;
   isTypoOpen: boolean;
   onToggleTypo: () => void;
   onCloseTypo: () => void;
@@ -25,8 +23,6 @@ export const HeaderBar = memo(function HeaderBar({
   progressBarRef,
   isSidebarOpen,
   onToggleSidebar,
-  theme,
-  onChangeTheme,
   isTypoOpen,
   onToggleTypo,
   onCloseTypo,
@@ -74,13 +70,13 @@ export const HeaderBar = memo(function HeaderBar({
       </div>
 
       <header
-        className="sticky top-0 z-30 flex h-14 w-full items-center justify-between gap-3 px-3 sm:px-6"
+        className="sticky top-0 z-30 flex h-14 w-full items-center justify-between gap-4 px-4 sm:px-6"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderBottom: '1px solid var(--border-subtle)',
         }}
       >
-        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
           <button
             type="button"
             onClick={(e) => {
@@ -94,61 +90,18 @@ export const HeaderBar = memo(function HeaderBar({
               color: 'var(--text-main)',
               outlineColor: 'var(--accent)',
             }}
-            aria-label="Buka Daftar Bab"
+            aria-label="Buka Menu & Daftar Bab"
             aria-expanded={isSidebarOpen}
           >
             <Menu size={18} strokeWidth={2.2} />
           </button>
 
-          <h1 className="m-0 truncate text-[0.98rem] font-extrabold tracking-tight sm:text-[1.06rem]">
+          <h1 className="m-0 truncate text-[1rem] font-extrabold tracking-tight sm:text-[1.08rem]">
             Kronik Nibiru
           </h1>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-          <div
-            className="inline-flex shrink-0 items-center gap-1 rounded-full p-1"
-            style={{
-              backgroundColor: 'var(--bg-card)',
-              border: '1px solid var(--border-subtle)',
-            }}
-            role="group"
-            aria-label="Pilihan Tema Tampilan"
-          >
-            {(
-              [
-                {id: 'light', label: 'Mode Terang', Icon: Sun},
-                {id: 'sepia', label: 'Mode Sepia', Icon: Feather},
-                {id: 'dark', label: 'Mode Gelap', Icon: Moon},
-              ] as const
-            ).map(({id, label, Icon}) => {
-              const active = theme === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => onChangeTheme(id)}
-                  title={label}
-                  aria-label={label}
-                  aria-pressed={active}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full transition-transform duration-150 active:scale-90 focus-visible:outline-2"
-                  style={{
-                    backgroundColor: active ? 'var(--accent)' : 'transparent',
-                    color: active
-                      ? 'var(--accent-contrast)'
-                      : 'var(--text-muted)',
-                    boxShadow: active
-                      ? '0 2px 8px rgba(0, 0, 0, 0.25)'
-                      : 'none',
-                    outlineColor: 'var(--accent)',
-                  }}
-                >
-                  <Icon size={15} strokeWidth={2} />
-                </button>
-              );
-            })}
-          </div>
-
+        <div className="flex shrink-0 items-center gap-2.5">
           <button
             ref={typoBtnRef}
             type="button"

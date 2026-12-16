@@ -1,6 +1,6 @@
 import {memo, useDeferredValue, useMemo, useRef} from 'react';
-import {Bookmark, Search, X} from 'lucide-react';
-import type {BookmarkPosition, IndexedChapter} from '../types/reader';
+import {Bookmark, Feather, Moon, Search, Sun, X} from 'lucide-react';
+import type {BookmarkPosition, IndexedChapter, ThemeMode} from '../types/reader';
 
 interface ChapterSidebarProps {
   chapters: readonly IndexedChapter[];
@@ -11,6 +11,8 @@ interface ChapterSidebarProps {
   onSearchChange: (q: string) => void;
   onSelectChapter: (index: number) => void;
   onResetProgress: () => void;
+  theme: ThemeMode;
+  onChangeTheme: (theme: ThemeMode) => void;
   isOpen: boolean;
   onClose: () => void;
 }
@@ -24,6 +26,8 @@ export const ChapterSidebar = memo(function ChapterSidebar({
   onSearchChange,
   onSelectChapter,
   onResetProgress,
+  theme,
+  onChangeTheme,
   isOpen,
   onClose,
 }: ChapterSidebarProps) {
@@ -70,7 +74,7 @@ export const ChapterSidebar = memo(function ChapterSidebar({
       )}
 
       <aside
-        aria-label="Navigasi Daftar Bab"
+        aria-label="Navigasi Daftar Bab & Pengaturan"
         className={`fixed top-0 bottom-0 left-0 z-50 flex w-[300px] max-w-[86vw] flex-col transition-transform duration-200 ease-out lg:sticky lg:top-14 lg:z-20 lg:h-[calc(100vh-56px)] lg:w-[310px] lg:max-w-none lg:shrink-0 lg:translate-x-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-[105%]'
         }`}
@@ -89,7 +93,7 @@ export const ChapterSidebar = memo(function ChapterSidebar({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup Daftar Bab"
+            aria-label="Tutup Menu"
             className="inline-flex h-9 w-9 items-center justify-center rounded-full"
             style={{
               backgroundColor: 'var(--bg-card)',
@@ -262,6 +266,57 @@ export const ChapterSidebar = memo(function ChapterSidebar({
             ))
           )}
         </nav>
+
+        {/* Pengaturan Tema Bacaan di dalam Menu / Sidebar */}
+        <div
+          className="px-3.5 py-2.5"
+          style={{borderTop: '1px solid var(--border-subtle)'}}
+        >
+          <span
+            className="mb-1.5 block text-[0.68rem] font-bold"
+            style={{color: 'var(--text-muted)'}}
+          >
+            Tema Tampilan
+          </span>
+          <div
+            className="grid grid-cols-3 gap-1 rounded-xl p-1"
+            role="group"
+            aria-label="Pilihan Tema Tampilan"
+            style={{
+              backgroundColor: 'var(--bg-card)',
+              border: '1px solid var(--border-subtle)',
+            }}
+          >
+            {(
+              [
+                {id: 'light', label: 'Terang', Icon: Sun},
+                {id: 'sepia', label: 'Sepia', Icon: Feather},
+                {id: 'dark', label: 'Gelap', Icon: Moon},
+              ] as const
+            ).map(({id, label, Icon}) => {
+              const active = theme === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => onChangeTheme(id)}
+                  aria-pressed={active}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-[0.72rem] font-bold whitespace-nowrap transition-colors duration-150 focus-visible:outline-2"
+                  style={{
+                    backgroundColor: active ? 'var(--accent)' : 'transparent',
+                    color: active
+                      ? 'var(--accent-contrast)'
+                      : 'var(--text-muted)',
+                    outlineColor: 'var(--accent)',
+                  }}
+                >
+                  <Icon size={13} strokeWidth={2} />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         <div
           className="flex items-center justify-between px-3.5 py-2.5 text-[0.72rem]"
