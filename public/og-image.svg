@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="og-title og-desc">
   <title id="og-title">Kronik Nibiru &amp; Asal-Usul Manusia</title>
-  <desc id="og-desc">Epik kosmik 15 bab tentang planet Nibiru, proyek penciptaan manusia, kebangkitan peradaban kuno, dan pengamat galaksi. Ditulis oleh Arif Tirtana.</desc>
+  <desc id="og-desc">Epik kosmik 16 bab tentang planet Nibiru, proyek penciptaan manusia, kebangkitan peradaban kuno, iman modern, dan pengamat galaksi. Ditulis oleh Arif Tirtana.</desc>
   <defs>
     <style>
       .og-bg { fill: #0b0e14; }
@@ -71,13 +71,13 @@
   </g>
 
   <!-- Tipografi Editorial Utama -->
-  <text x="96" y="138" class="og-kicker">ARSIP KOSMIK · 4 ERA · 15 BAB UTUH</text>
+  <text x="96" y="138" class="og-kicker">ARSIP KOSMIK · 4 ERA · 16 BAB UTUH</text>
 
   <text x="96" y="232" class="og-headline">Kronik Nibiru &amp;</text>
   <text x="96" y="308" class="og-headline">Asal-Usul Manusia</text>
 
-  <text x="96" y="374" class="og-subtitle">Dari kehancuran langit Nibiru, inkubasi tanpa pusar, kebangkitan</text>
-  <text x="96" y="408" class="og-subtitle">peradaban sungai purba, hingga para pengamat di balik bintang.</text>
+  <text x="96" y="374" class="og-subtitle">Dari kehancuran langit Nibiru, inkubasi tanpa pusar, memori</text>
+  <text x="96" y="408" class="og-subtitle">iman modern, hingga para pengamat di balik bintang.</text>
 
   <line x1="96" y1="468" x2="1104" y2="468" class="og-rule" />
 

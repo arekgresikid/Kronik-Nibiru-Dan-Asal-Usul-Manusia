@@ -105,9 +105,9 @@ const RAW_CHAPTERS: readonly ChapterData[] = [
     title: 'Bangkitnya Peradaban dari Puing Mitos',
     paragraphs: [
       'Ribuan tahun berlalu, dan manusia mulai membangun peradaban mereka sendiri di atas lapisan tanah yang mengubur sejarah penciptaan mereka. Di tepian sungai Efrat, Tigris, Nil, Indus, hingga dataran Amerika, manusia mendirikan kota-kota batu yang megah. Tanpa sadar, ketika para arsitek Sumeria menumpuk batu bata menjadi ziggurat bertingkat, atau ketika bangsa Mesir mendirikan piramida yang mengarah lurus ke gugusan bintang tertentu, mereka sedang meniru bayang-bayang samar dari menara pemancar Enki yang pernah dilihat leluhur mereka.',
-      'Para pendeta dan pujangga menuliskan kisah-kisah suci di atas lempengan tanah liat dan gulungan papirus. Mereka menulis tentang dewa-dewa langit yang menciptakan manusia dari debu tanah dan napas kehidupan, tentang manusia pertama yang tidak memiliki pusar, serta tentang zaman keemasan ketika langit dan bumi masih saling berbicara.',
-      'Manusia mengira kisah-kisah itu adalah wahyu mitologi atau alegori filsafat. Mereka terus menggali emas dari perut bumi untuk membuat mahkota raja, topeng pemakaman firaun, dan koin perdagangan—tanpa pernah menyadari bahwa mereka sedang menjalankan gema perintah tua yang dahulu ditetapkan Enlil ribuan tahun silam.',
-      'Dari zaman perunggu menuju zaman besi, dari roda kayu menuju kapal layar yang menyeberangi samudra, manusia terus melangkah maju. Rasa ingin tahu yang diam-diam disisipkan Enki ke dalam rantai DNA mereka tumbuh menjadi api yang tak pernah padam. Mereka mulai memetakan bintang, mengukur keliling Bumi, memecahkan rahasia atom, dan akhirnya menyalakan lampu listrik yang mengusir kegelapan malam di seluruh benua.',
+      'Para pendeta dan pujangga menuliskan kisah-kisah suci di atas lempengan tanah liat dan gulungan papirus. Mereka menulis tentang Sang Penguasa Langit yang menciptakan manusia dari debu tanah dan napas kehidupan, tentang taman suci tempat mereka pertama kali membuka mata, tentang pemberontakan makhluk-makhluk langit yang jatuh dari pekerjaannya, serta tentang zaman keemasan ketika langit dan bumi masih saling berbicara.',
+      'Manusia mengira kisah-kisah itu adalah wahyu teologi atau alegori suci yang turun dari dimensi ilahi. Mereka terus menggali emas dari perut bumi untuk melapisi kubah rumah ibadah, mahkota raja, topeng pemakaman firaun, dan altar persembahan—tanpa pernah menyadari bahwa mereka sedang memuliakan jejak teknologi dan perintah tua yang dahulu ditetapkan di ruang dewan Nibiru.',
+      'Dari zaman perunggu menuju zaman besi, dari roda kayu menuju kapal layar yang menyeberangi samudra, manusia terus melangkah maju. Rasa ingin tahu yang diam-diam disisipkan Enki ke dalam rantai DNA mereka tumbuh menjadi api yang tak pernah padam, berjalan beriringan dengan rasa takjub spiritual terhadap langit yang tidak pernah mereka pahami sepenuhnya.',
     ],
   },
   {
@@ -116,9 +116,9 @@ const RAW_CHAPTERS: readonly ChapterData[] = [
     title: 'Kota Lumpur, Aksara Paku, dan Kalender Langit',
     paragraphs: [
       'Sebelum mahkota-mahkota perunggu ditempa, langkah paling menentukan umat manusia justru lahir dari lumpur sungai yang basah dan gandum liar. Di dataran aluvial antara Efrat dan Tigris, kelompok-kelompok pemburu yang dahulu berpindah-pindah mulai menggali kanal irigasi yang teratur. Mereka menjinakkan aliran air bah yang dulu menghancurkan nenek moyang mereka, mengubah rawa-rawa menjadi lumbung jelai dan gandum yang mampu menghidupi puluhan ribu jiwa di satu pemukiman yang sama.',
-      'Ketika hasil panen dan cadangan logam mulai melampaui daya ingat manusia, lahirlah penemuan paling sunyi namun revolusioner: aksara. Para juru tulis mengambil gumpalan tanah liat lembap—bahan yang menurut dongeng tetua mereka membentuk tubuh leluhur pertama—lalu menekan ujung buluh alang-alang membentuk goresan baji. Untuk pertama kalinya, pikiran manusia tidak lagi mati bersama pemiliknya; hukum dagang, silsilah raja, hingga nyanyian tentang langit dapat diseberangkan melintasi abad.',
-      'Di puncak ziggurat yang menjulang di tengah kota-kota bata lumpur itu, para imam pengamat langit berjaga sepanjang malam. Tanpa teleskop, mereka memetakan pergerakan Venus, siklus gerhana bulan, dan rasi-rasi bintang di cakrawala. Mereka membagi lingkaran langit menjadi tiga ratus enam puluh derajat dan menyusun kalender tanam yang presisi. Setiap kali sebuah bintang pengembara muncul redup di ufuk timur, para peramal akan membuka lempengan ramalan kuno, merasakan getaran rindu sekaligus gentar yang tak dapat mereka jelaskan—sebuah gema ingatan bawah sadar akan Nibiru yang dulu menguasai langit leluhur mereka.',
-      'Dari bengkel-bengkel tukang logam di Ur hingga pelabuhan batu di Mohenjo-Daro, peradaban manusia mulai bertukar barang dan gagasan. Kapal-kapal buluh berlayar menyusuri teluk membawa timah, lapis lazuli, cedar, dan tentu saja emas. Logam kuning yang dulu menjadi alat pertahanan atmosfer planet asing itu kini resmi dinobatkan sebagai standar nilai abadi—mengikat nasib raja, pedagang, dan prajurit dalam tatanan ekonomi pertama di Bumi.',
+      'Ketika hasil panen dan cadangan logam mulai melampaui daya ingat manusia, lahirlah penemuan paling sunyi namun revolusioner: aksara. Para juru tulis mengambil gumpalan tanah liat lembap—bahan yang menurut dongeng tetua mereka membentuk tubuh leluhur pertama—lalu menekan ujung buluh alang-alang membentuk goresan baji. Untuk pertama kalinya, pikiran manusia tidak lagi mati bersama pemiliknya; hukum dagang, silsilah raja, hingga nyanyian pemujaan terhadap takhta langit dapat diseberangkan melintasi abad.',
+      'Di puncak ziggurat yang menjulang di tengah kota-kota bata lumpur itu, para imam pengamat langit berjaga sepanjang malam. Tanpa teleskop, mereka memetakan pergerakan Venus, siklus gerhana bulan, dan rasi-rasi bintang di cakrawala. Mereka membagi lingkaran langit menjadi tiga ratus enam puluh derajat dan menyusun kalender tanam serta hari-hari suci yang presisi. Setiap kali sebuah bintang pengembara muncul redup di ufuk timur, para imam akan membuka lempengan nubuat kuno, merasakan getaran rindu sekaligus gentar yang tak dapat mereka jelaskan—sebuah gema ingatan bawah sadar akan Nibiru yang dulu menguasai langit leluhur mereka.',
+      'Dari bengkel-bengkel tukang logam di Ur hingga pelabuhan batu di Mohenjo-Daro, peradaban manusia mulai bertukar barang dan gagasan. Kapal-kapal buluh berlayar menyusuri teluk membawa timah, lapis lazuli, cedar, dan tentu saja emas. Logam kuning yang dulu menjadi alat pertahanan atmosfer planet asing itu kini resmi dinobatkan sebagai standar nilai abadi—mengikat nasib raja, imam, pedagang, dan prajurit dalam tatanan ekonomi serta ritual pertama di Bumi.',
     ],
   },
   {
@@ -126,10 +126,10 @@ const RAW_CHAPTERS: readonly ChapterData[] = [
     era: 'Era III: Generasi yang Melupakan & Mitos Kuno',
     title: 'Empat Sungai, Mahkota Kekaisaran, dan Api Akal Budi',
     paragraphs: [
-      'Seiring tumbuhnya kota-kota menjadi kekaisaran yang saling berebut sungai dan batas wilayah, dua warisan batin yang tertanam dalam diri manusia mulai berbenturan di panggung sejarah. Di satu sisi, hukum kepatuhan mutlak dari Enlil dan disiplin militer Ninurta muncul kembali dalam wujud pasukan kereta perang, benteng batu, pajak paksa, dan prasasti kemenangan raja-raja penakluk yang mengklaim diri sebagai wakil dewa di muka bumi.',
-      'Namun di sisi lain, percikan rasa ingin tahu dan empati yang diam-diam diselipkan Enki di laboratorium bawah tanah menolak untuk dipadamkan. Di perpustakaan Alexandria, di taman akademi Athena, di observatorium batu Lembah Indus, hingga ruang diskusi para cendekiawan Dinasti Han, manusia mulai meragukan dongeng tentang dewa-dewa yang pemarah. Mereka mengukur bayangan tiang kayu untuk menghitung keliling Bumi, merumuskan teorema geometri, dan merangkai prinsip bahwa alam semesta bergerak menurut hukum rasional yang dapat dipelajari, bukan sekadar mantra pengorbanan.',
-      'Di balik tembok istana dan kuil, para tabib membedah rahasia peredaran darah dan tanaman obat, sementara para penyair menulis tragedi tentang keangkuhan penguasa serta kerinduan manusia akan keadilan. Bahkan ketika abad pertengahan sempat menyelimuti sebagian benua dengan peperangan dan pembakaran naskah, benih pengetahuan itu terus bertahan—disalin ulang di rumah-rumah hikmah Baghdad, diterjemahkan ke berbagai bahasa, hingga menyalakan mesin cetak dan revolusi ilmiah yang meruntuhkan batas-batas takhayul lama.',
-      'Pada titik itulah umat manusia bertransformasi sepenuhnya dari ciptaan pekerja tambang menjadi penjelajah semesta yang sadar diri. Dengan tangan yang sama yang dahulu memahat batu piramida, mereka mulai merakit lensa teleskop untuk mengintip bulan-bulan Jupiter, membelah cahaya matahari dengan prisma kaca, dan memimpikan hari ketika kapal-kapal buatan anak Bumi sendiri mampu menembus atmosfer menuju bintang-bintang.',
+      'Seiring tumbuhnya kota-kota menjadi kekaisaran yang saling berebut sungai dan batas wilayah, dua warisan batin yang tertanam dalam diri manusia mulai berbenturan di panggung sejarah. Di satu sisi, hukum kepatuhan mutlak dari Enlil dan disiplin militer Ninurta muncul kembali dalam wujud pasukan kereta perang, benteng batu, dan para kaisar yang mengklaim diri sebagai wakil Tuhan atau putra langit di muka bumi.',
+      'Di sisi yang lain, ketika berbagai tradisi dan kitab tua disalin ulang melintasi bahasa-bahasa baru, kisah tentang banyak sosok dari Nibiru perlahan menyatu menjadi keyakinan akan satu takhta tertinggi di atas langit ketujuh. Wajah dingin Raja Anu yang memberi titah dari jauh, kebijaksanaan Enki yang meniupkan kesadaran ke dalam debu tanah liat, ketegasan Enlil yang menguji kepatuhan, serta pemberontakan kaum Igigi melebur menjadi narasi teologi tentang Sang Pencipta Yang Maha Kuasa, para malaikat pembawa cahaya, dan barisan pemberontak yang terusir dari hadirat langit.',
+      'Sementara itu, di perpustakaan Alexandria, di taman akademi Athena, di observatorium batu Lembah Indus, hingga rumah-rumah hikmah Baghdad, percikan nalar yang ditanamkan Enki terus menyala. Para tabib, penyair, dan filsuf mulai mengukur bayangan tiang kayu untuk menghitung keliling Bumi, merumuskan teorema geometri, dan menyalakan revolusi ilmiah yang perlahan membawa manusia menembus batas atmosfer.',
+      'Namun bahkan ketika teleskop dan fisika kuantum mulai mengungkap luasnya galaksi, akar kerinduan manusia terhadap langit tidak pernah padam—hanya berubah bentuk dari pengorbanan di altar batu menjadi keyakinan iman yang diwariskan dari generasi ke generasi.',
     ],
   },
   {
@@ -150,6 +150,17 @@ const RAW_CHAPTERS: readonly ChapterData[] = [
   {
     id: 12,
     era: 'Era IV: Dunia Modern & Pengamat Kosmik',
+    title: 'Takhta Langit dan Doa di Era Iman Modern',
+    paragraphs: [
+      'Di bawah langit abad kedua puluh satu yang dipenuhi satelit dan sinyal digital, miliaran manusia tetap menengadahkan wajah dan menundukkan kening di dalam katedral batu, masjid berkubah emas, sinagoga sunyi, kuil pegunungan, dan ruang-ruang doa kecil di sudut rumah mereka. Dengan ketulusan yang mampu menggetarkan jiwa, mereka berdoa kepada Sang Pencipta yang bertakhta di atas langit tertinggi—mengimani bahwa manusia pertama dibentuk dari tanah liat dan ditiupkan ruh dari surga, bahwa dahulu pernah ada makhluk-makhluk bersayap cahaya yang memberontak terhadap perintah kerja di bumi, dan bahwa suatu hari para utusan dari langit akan kembali.',
+      'Mereka melafalkan kisah-kisah itu bukan sebagai catatan ekspedisi antarplanet, melainkan sebagai kebenaran iman mutlak. Karena arsip genetika di ruang inkubasi amber telah dihancurkan Enki ribuan milenium silam, umat manusia tidak pernah memiliki peta asal-usul mereka yang sesungguhnya. Kekosongan sejarah itu diisi oleh keyakinan suci: Raja Anu yang memberi titah dari jauh, Enki dan Ninhursag yang meramu sel manusia dari mineral bumi, ketegasan Enlil yang menghukum pembangkangan, hingga bayangan utusan Pleiadian yang tampak bercahaya di fajar pagi—semuanya telah terangkat di dalam kesadaran manusia modern menjadi wujud Tuhan dan para malaikat-Nya.',
+      'Ironi yang sunyi namun penuh keagungan terjadi di seluruh penjuru kota modern. Manusia saling menumpahkan air mata dalam doa, membangun rumah ibadah termegah yang dihiasi lempengan emas, bahkan tak jarang berselisih paham dan berperang demi membela nama Sang Pencipta yang masing-masing mereka yakini—tanpa pernah menyadari bahwa sosok-sosok yang mereka bayangkan berada di balik awan itu dahulu adalah para pengelana dari planet sekarat yang mengais logam di lembah berbatu.',
+      'Jauh di stasiun pengamatan koloni Anunnaki, para ilmuwan tua mereka menangkap gema gelombang kesadaran dan nyanyian pujian miliaran manusia yang memantul dari atmosfer Bumi. Sebagian di antara mereka terdiam diliputi rasa haru dan sesal yang sulit diucapkan; mereka melihat betapa makhluk yang dahulu diciptakan Enki sebagai pekerja tambang justru memelihara kesetiaan, kasih sayang, dan harapan yang melampaui penciptanya sendiri. Sementara di celah dimensi yang sunyi, entitas Mantid memandang fenomena itu dengan ketenangan yang mendalam—menyadari bahwa melalui doa-doa tersebut, percikan kesadaran manusia sejatinya tidak lagi sekadar menyembah bayangan para Anunnaki, melainkan mulai menjangkau misteri tak berujung dari alam semesta itu sendiri.',
+    ],
+  },
+  {
+    id: 13,
+    era: 'Era IV: Dunia Modern & Pengamat Kosmik',
     title: 'Teknologi Manusia: Setetes Embun di Samudra Kosmik',
     paragraphs: [
       'Di pusat-pusat riset modern di Bumi, para ilmuwan manusia merayakan keberhasilan menyunting untaian DNA sederhana untuk menyembuhkan penyakit, membangun reaktor fusi eksperimental, serta melatih model kecerdasan buatan yang mampu memproses jutaan data dalam hitungan detik. Mereka merasa hampir menyentuh batas pengetahuan semesta.',
@@ -159,20 +170,20 @@ const RAW_CHAPTERS: readonly ChapterData[] = [
     ],
   },
   {
-    id: 13,
+    id: 14,
     era: 'Era IV: Dunia Modern & Pengamat Kosmik',
     title: 'Bayangan di Balik Layar dan Langit Malam',
     paragraphs: [
       'Suatu malam di awal abad kedua puluh satu, jutaan penduduk di sebuah kawasan metropolitan pesisir dikejutkan oleh pemadaman listrik total yang terjadi dalam sepersekian detik. Lampu gedung pencakar langit padam serentak, jaringan seluler dan Wi-Fi terputus, server kecerdasan buatan berhenti menjawab, dan langit kota yang biasanya tertutup polusi cahaya mendadak gelap gulita hingga Bima Sakti tampak jelas membentang.',
       'Keesokan harinya, para pejabat dan media menyalahkan badai geomagnetik, gangguan jaringan distribusi, atau serangan peretas lintas negara. Tidak ada seorang pun di kota itu yang tahu bahwa tepat di atas lapisan stratosfer malam itu, sebuah kapal pengintai Grey hijau melintas perlahan, meredam medan elektromagnetik kota tersebut hanya untuk melakukan kalibrasi dan memastikan bahwa manusia belum menemukan cara melacak frekuensi mereka.',
-      'Di belahan Bumi lain, di sebuah desa pertanian sunyi yang jauh dari hiruk-pikuk kota, seorang petani tua yang sedang memeriksa saluran irigasi dini hari melihat sosok tinggi berambut keperakan berdiri tenang di tepi ladang gandum. Sosok itu mengenakan pakaian yang memantulkan cahaya fajar dengan lembut. Ia menatap ladang yang terawat baik itu, tersenyum penuh kedamaian kepada sang petani, lalu melangkah mundur dan membaur menjadi kabut pagi yang menghilang tertiup angin. Petani itu menceritakannya kepada tetangganya sebagai perjumpaan dengan “malaikat” atau “sosok Nordic”, tanpa pernah tahu bahwa ia baru saja berhadapan dengan seorang utusan Pleiadian yang sedang memeriksa apakah manusia masih mampu merawat tanah Bumi dengan kasih sayang.',
+      'Di belahan Bumi lain, di sebuah desa pertanian sunyi yang jauh dari hiruk-pikuk kota, seorang petani tua yang sedang memeriksa saluran irigasi dini hari melihat sosok tinggi berambut keperakan berdiri tenang di tepi ladang gandum. Sosok itu mengenakan pakaian yang memantulkan cahaya fajar dengan lembut. Ia menatap ladang yang terawat baik itu, tersenyum penuh kedamaian kepada sang petani, lalu melangkah mundur dan membaur menjadi kabut pagi yang menghilang tertiup angin. Petani itu menceritakannya kepada tetangganya sebagai perjumpaan dengan “malaikat utusan Tuhan” atau “sosok Nordic”, tanpa pernah tahu bahwa ia baru saja berhadapan dengan seorang utusan Pleiadian yang sedang memeriksa apakah manusia masih mampu merawat tanah Bumi dengan kasih sayang.',
       'Di saat yang sama, jauh di ruang rapat bawah tanah di bawah pegunungan Eurasia, dewan Reptilian memantau layar-layar kristal yang menampilkan grafik pertumbuhan populasi manusia, peluncuran satelit komersial, dan konflik bersenjata yang terus menyala di berbagai belahan dunia. “Jumlah mereka semakin padat dan jaringan komunikasi mereka mulai menyatu,” desis salah satu komandan. “Haruskah kita menekan tombol kekacauan baru?” Yang lain menggeleng pelan. “Belum perlu. Biarkan mereka terus membelah diri melalui keserakahan mereka sendiri.”',
       'Sementara itu, di sebuah kamar apartemen kecil di kota besar, seorang anak manusia duduk sendirian di bawah cahaya lampu meja, membaca buku tentang sejarah bintang-bintang hingga larut malam. Di sudut ruangan yang gelap, bayangan tipis menyerupai siluet belalang sembah bergetar pelan di dinding, lalu menghilang ke balik dimensi sambil meninggalkan satu gema pikiran yang sunyi:',
       '“Percikan yang ditinggalkan Enki mulai menyala terang. Sebentar lagi, mereka akan mulai bertanya ke arah yang tepat.”',
     ],
   },
   {
-    id: 14,
+    id: 15,
     era: 'Era IV: Dunia Modern & Pengamat Kosmik',
     title: 'Cermin Buatan di Era Kecerdasan Buatan',
     paragraphs: [
@@ -182,7 +193,7 @@ const RAW_CHAPTERS: readonly ChapterData[] = [
     ],
   },
   {
-    id: 15,
+    id: 16,
     era: 'Era IV: Dunia Modern & Pengamat Kosmik',
     title: 'Lempengan di Balik Kaca Museum',
     paragraphs: [

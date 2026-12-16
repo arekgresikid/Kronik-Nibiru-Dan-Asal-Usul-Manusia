@@ -7,7 +7,7 @@ export const OgCardPreview = memo(function OgCardPreview() {
 
   const handleCopyShareSummary = useCallback(async () => {
     const shareUrl = `${window.location.origin}${window.location.pathname}`;
-    const text = `Kronik Nibiru & Asal-Usul Manusia – Epik Kosmik\nTelusuri epik kosmik 15 bab tentang planet Nibiru, proyek penciptaan manusia, kebangkitan peradaban kuno, dan pengamat galaksi. Ditulis oleh Arif Tirtana.\n${shareUrl}`;
+    const text = `Kronik Nibiru & Asal-Usul Manusia – Epik Kosmik\nTelusuri epik kosmik 16 bab tentang planet Nibiru, proyek penciptaan manusia, kebangkitan peradaban kuno, iman modern, dan pengamat galaksi. Ditulis oleh Arif Tirtana.\n${shareUrl}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopiedMeta(true);
@@ -131,7 +131,7 @@ export const OgCardPreview = memo(function OgCardPreview() {
               className="block text-[0.65rem] font-extrabold tracking-[0.2em] sm:text-xs"
               style={{color: '#f59e0b'}}
             >
-              ARSIP KOSMIK · 4 ERA · 15 BAB UTUH
+              ARSIP KOSMIK · 4 ERA · 16 BAB UTUH
             </span>
             <h4
               className="mt-2 mb-2 text-lg leading-tight font-bold sm:mt-3 sm:text-3xl md:text-4xl"
@@ -146,8 +146,8 @@ export const OgCardPreview = memo(function OgCardPreview() {
               className="m-0 line-clamp-2 text-[0.72rem] leading-relaxed sm:text-sm"
               style={{color: '#94a3b8'}}
             >
-              Dari kehancuran langit Nibiru, inkubasi tanpa pusar, kebangkitan
-              peradaban sungai purba, hingga para pengamat di balik bintang.
+              Dari kehancuran langit Nibiru, inkubasi tanpa pusar, memori iman
+              modern, hingga para pengamat di balik bintang.
             </p>
           </div>
 
